@@ -36,7 +36,7 @@ const FIN=[['Local stone floors, good fittings, timber used sparingly.',4600,160
 const OPT=[['Pool, 56 ft, with plant',.5],['Sliding glass wall to the garden',.35],['Home lift, three stops',.25],['Home theatre equipment and acoustics',.4],['Smart lighting, security, climate',.35],['20 kW rooftop solar',.14]];
 // play pavilion: a tall steel-framed hall and a lower wing, each at its own planning rate
 const HALL=[2900,3300,4200],WING=[5200,6600,9000],hallArea=84*40,wingArea=clubArea-hallArea;
-let club=true,fin=1,on=OPT.map(()=>true);$('opts').insertAdjacentHTML('beforeend',OPT.map((o,i)=>`<label><input type="checkbox" data-i="${i}" checked>${o[0]}, ₹${Math.round(o[1]*100)} lakh</label>`).join(''));
+let club=true,fin=0,on=OPT.map(()=>true);$('opts').insertAdjacentHTML('beforeend',OPT.map((o,i)=>`<label><input type="checkbox" data-i="${i}" checked>${o[0]}, ₹${Math.round(o[1]*100)} lakh</label>`).join(''));
 const calc=()=>{const x=[['Building and finishes',area*FIN[fin][1]/1e7],['Interiors and furniture',area*FIN[fin][2]/1e7],['Planted terraces: waterproofing, soil, irrigation',5000*1400/1e7],['Chosen extras',OPT.reduce((t,o,i)=>t+(on[i]?o[1]:0),0)],...(club?[['Play pavilion: sports hall',hallArea*HALL[fin]/1e7],['Play pavilion: games, theatre, lounge',wingArea*WING[fin]/1e7],['Sinking the hall, retaining walls',.35],['Court floor, nets, lighting, fresh air',.3]]:[]),['Garden and paving',(P.PW*P.PD-6570-(club?clubArea:0))*350/1e7],['Carport and staff rooms',.33],['Boundary, gates, borewell',2*(P.PW+P.PD)*4500/1e7]],b=x.reduce((t,r)=>t+r[1],0);x.push(['Design fees and approvals, 6%',b*.06],['Contingency, 8%',b*.08]);return{x,t:b*1.14}};
 $('tc').textContent='₹'+calc().t.toFixed(1)+' cr';
 $('club').onchange=e=>{club=e.target.checked;cost()};

@@ -4,7 +4,7 @@ const TERRACES=(()=>{
 const R=(id,name,x,y,w,h,note,c,win={},o={})=>({id,name,x,y,w,h,note,c,win,...o});
 const FLOORS={
 ground:{label:'Ground floor',w:104,d:54,x0:0,y0:0,y:2.4,h:11.6,rooms:[
- R('g','Guest suite',0,0,22,18,'North-west corner, the usual Vastu place for guests. It is step-free, so parents can use it.','bed',{n:'part',w:'slit'}),
+ R('g','Guest suite',0,0,22,18,'North-west corner, the usual Vastu place for guests. On the ground floor, so parents never need the stair.','bed',{n:'part',w:'slit'}),
  R('gb','Guest bath',0,18,22,8,'Bath and dressing for the guest suite, with narrow windows for privacy.','wet',{w:'slit'}),
  R('fam','Family lounge',22,0,22,26,'The everyday room. It opens to the garden and sits next to the stair.','live',{n:'glass'}),
  R('liv','Living room',44,0,38,26,'Thirty-eight feet of sliding glass facing the pool. North light keeps it bright without direct sun.','live',{n:'glass'}),

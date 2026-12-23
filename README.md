@@ -4,7 +4,7 @@ my way of Architecture
 
 ## Dream villas
 
-A scroll-driven 3D film of house models. Plain HTML, CSS and JavaScript, with no build step.
+The lead house is **Garden Terraces**: three planted levels, six suites and a tree court. As you scroll, a live 3D model dissolves into photographs made from it. Three earlier ideas (Peacock Courtyard, Moon Gate, Boulder House) are kept below it. Plain HTML, CSS and JavaScript, with no build step.
 
 Run it locally with `python3 -m http.server` in this folder.
 
@@ -14,7 +14,9 @@ Run it locally with `python3 -m http.server` in this folder.
 | `models/*.js` | One house each: name, text, facts, camera path and geometry |
 | `app.js` | Scroll, model switching, autoplay and film slots |
 | `keyframes/` | 1920 × 1080 stills, named `model-pathposition` (`7_9` means 7.9), for Higgsfield |
+| `photos/` | Photoreal stills made from the keyframes with GPT Image 2.6 |
 | `films/` | Finished clips go here |
+| `plans/terraces/` | Floor plans, Vastu notes and budget for Garden Terraces |
 | `plans/peacock/` | Floor plans, 3D cutaway and budget calculator for Peacock Courtyard |
 
 ## Add a house model
@@ -23,7 +25,8 @@ Run it locally with `python3 -m http.server` in this folder.
 2. Write `path`: each entry is `[[camera x,y,z],[look-at x,y,z],time]`. Units are feet, +x is east, +z is south, and time runs from 0 (sunrise) to 1 (night).
 3. Write `chapters`: `at` is a position along `path`.
 4. Write `build(k, M, tools)` using `k.box`, `k.panel`, `k.lathe`, `k.tree`, `k.mirror` and so on.
-5. Add a `<script>` line in `index.html` and a square image at `stills/<id>.jpg`.
+5. Optional: give a chapter `photo:'photos/x.jpg'`, made from the keyframe at the same path position. The 3D view dissolves into it while the camera rests there. `quiet:true` on a model gives a softer sky with no petals, lanterns or fireworks.
+6. Add a `<script>` line in `index.html` and a square image at `stills/<id>.jpg`.
 
 ## Add Higgsfield films
 
@@ -59,4 +62,4 @@ Try one still and one clip first and check the credits used before making the fu
 
 ## Limits
 
-These are concepts, not construction drawings. Costs are planning assumptions, not quotes. Only Peacock Courtyard has room-by-room plans.
+These are concepts, not construction drawings. Costs are planning assumptions, not quotes. Garden Terraces and Peacock Courtyard have room-by-room plans. The photographs are computer-generated.

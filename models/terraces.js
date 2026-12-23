@@ -1,17 +1,17 @@
 VILLAS.push({id:'terraces',seed:41,quiet:true,name:'Garden Terraces',font:"Marcellus,'Iowan Old Style',Georgia,serif",accent:'#d5dcb4',ground:'#2a3122',plan:'plans/terraces/index.html',
  line:'Three long levels of earth and stone, stepping down through gardens to still water.',
- facts:[['10,200 sq ft','of rooms on three levels'],['6','suites, each with its own bath'],['5,000 sq ft','of planted terrace']],
+ facts:[['₹13.7 cr','estimated, land not included'],['10,200 sq ft','built-up on three levels'],['6','suites, each with its own bath'],['5,000 sq ft','of garden terraces']],
  path:[[[64,9,-55],[-20,14,10],.24],[[46,8,-52],[-20,13,6],.26],[[24,5.6,-49],[-26,12,4],.28],[[2,8,-24],[-8,8.5,8],.3],[[5.5,7.7,-2.6],[-26,6.6,13],.33],[[4.5,7.8,26.5],[-30,9.5,25],.36],[[-6,46,-34],[-26,24,12],.44],[[34,58,-44],[-26,16,16],.5],[[6.5,21.6,1],[-44,19.5,-7],.6],[[40,12,-54],[-20,13,8],.72],[[70,17,-56],[-18,14,8],.84]],
  chapters:[
-  {at:0,title:'Garden Terraces',text:'A house you see as a garden first. Each level steps back, and planting softens every edge.'},
-  {at:2,title:'Down to the water',text:'Broad stone steps run the length of the house and end at a dark, still pool.'},
-  {at:4,title:'One long, calm room',text:'The living room slides open for 38 feet. Pale stone, warm earth walls and nothing loud.'},
-  {at:5,title:'The tree court',text:'A frangipani stands in the open centre of the house. Every floor looks down on it.'},
-  {at:7,title:'Three gardens in the air',text:'Low and open to the north-east, tall and solid to the south-west, as Vastu asks.'},
-  {at:8,title:'A garden outside every bedroom',text:'Deep planters replace railings, so upstairs you look through leaves, not over a wall.'},
-  {at:10,title:'Evening',text:'When the lamps come on, the walls hold the last warmth of the day.'}],
+  {at:0,photo:'photos/terraces-0.jpg',title:'Garden Terraces',text:'A house you see as a garden first. Each level steps back, and planting softens every edge.'},
+  {at:2,photo:'photos/terraces-2.jpg',title:'Down to the water',text:'Broad stone steps run the length of the house and end at a dark, still pool.'},
+  {at:4,photo:'photos/terraces-4.jpg',title:'One long, calm room',text:'The living room slides open for 38 feet. Pale stone, warm earth walls and nothing loud.'},
+  {at:5,photo:'photos/terraces-5.jpg',title:'The tree court',text:'A frangipani stands in the open centre of the house. Every floor looks down on it.'},
+  {at:7,photo:'photos/terraces-7.jpg',title:'Three gardens in the air',text:'Low and open to the north-east, tall and solid to the south-west, as Vastu asks.'},
+  {at:8,photo:'photos/terraces-8.jpg',title:'A garden outside every bedroom',text:'Deep planters replace railings, so upstairs you look through leaves, not over a wall.'},
+  {at:10,photo:'photos/terraces-10.jpg',title:'Evening',text:'When the lamps come on, the walls hold the last warmth of the day.'}],
  build(k,M,{rect,rnd,rect:RC}){
-  const P=TERRACES,ox=P.HX-90,oz=P.HY-60.5,G=['#566f3c','#66803f','#46602f','#728a55','#3f5a30'],hole=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]];
+  k.dull=M.pond;const P=TERRACES,ox=P.HX-90,oz=P.HY-60.5,G=['#566f3c','#66803f','#46602f','#728a55','#3f5a30'],hole=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]];
   const court=hole(ox+42,oz+26,ox+62,oz+38);
   /* walls, from the plan */
   const ext=(w,y,h)=>{const L=w.b-w.a,X=w.ax==='x',A=(X?ox:oz)+w.a,at=(X?oz:ox)+w.at,inn={n:1,s:-1,w:1,e:-1}[w.side],pan=(from,len,holes)=>{const a=X?'x':'z';k.panel(a,at+inn*.7,from,y,len,h,holes,M[w.room.id==='pooja'?'lime':'rammed'],1.4);k.panel(a,at+inn*1.6,from,y,len,h,holes,M.room,.3)};
@@ -44,9 +44,8 @@ VILLAS.push({id:'terraces',seed:41,quiet:true,name:'Garden Terraces',font:"Marce
    for(let x=a+4;x<b-6;x+=7+rnd()*9)k.puff(x,T+2.2,c+4,1.9+rnd(),190,G[rnd()*5|0],.95,.5);
    for(let z=c+8;z<d;z+=3.2)k.puff(a+.9,T+.1,z,.9,55,G[rnd()*5|0],.6,.4)};
   tray(104,0,14,4.6,4.6);tray(84,12,26.6,4.6,4.6);tray(62,26,38.2,4.2,4.2);
-  k.tree(ox+91,oz+44,.62,['#6d8f45','#7fa052','#587a3a']);k.puff(ox+73,41,oz+8,.1,1,G[0]);
+  k.tree(ox+91,oz+44,.62,['#6d8f45','#7fa052','#587a3a']);
   for(const [x,z,s,y] of [[12,8,.42,15.6],[95,14,.44,15.6],[70,20,.4,28.2],[8,18,.4,28.2]]){const h=11*s;k.cyl(ox+x,oz+z,.12,.22,y,h,M.trunk,7);for(let i=0;i<5;i++)k.puff(ox+x+Math.cos(i*2.4)*1.6*(i?1:0),y+h+.6+i*.35,oz+z+Math.sin(i*2.4)*1.6*(i?1:0),1.5,110,G[i%5],.75,.42)}
-  k.box(ox+66,oz+33,.6,20,15.6,.01,M.lime); 
   // terrace seats and screens
   for(const [x,z,y] of [[40,5.5,15.6],[92,30,15.6],[34,19.5,28.2]]){k.box(ox+x,oz+z,8,2.8,y,1.3,M.linen);k.box(ox+x,oz+z+2.4,8,.8,y,2.6,M.linen);k.box(ox+x+2,oz+z-3.6,4,2,y+.9,.25,M.lime);k.box(ox+x+2.6,oz+z-3.2,2.8,1.2,y,.9,M.dark)}
   /* plinth, floors, the tree court */

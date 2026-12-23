@@ -127,7 +127,7 @@ class Kit{
   palm(x,z,h){for(let i=0;i<7;i++)this.cyl(x+Math.sin(i/6)*h*.09,z,.5-.02*i,.58-.02*i,i*h/7,h/7+.2,M.trunk,8);for(let i=0;i<15;i++)this.leaves.push([x+h*.076,h,z,i*2.4,14,'#4f8a3c','frond',1+(i%3)*.12])}
   lampPost(x,z,h=3){this.box(x-.35,z-.35,.7,.7,0,h,M.brass);this.box(x-.5,z-.5,1,1,h,1.3,M.lamp)}
   mirror(x,z,w,d,y,c='#03343b',shape){
-    const g=shape||new T.PlaneGeometry(w,d);if(small){this.box(x-w/2,z-d/2,w,d,y-.1,.1,M.still);return}
+    const g=shape||new T.PlaneGeometry(w,d);if(small){this.box(x-w/2,z-d/2,w,d,y-.1,.1,this.dull||M.still);return}
     const o=new T.Water(g,{textureWidth:1024,textureHeight:1024,waterNormals:ripple,sunDirection:new T.Vector3(),sunColor:0xffffff,waterColor:col(c),distortionScale:.32,fog:false});o.material.uniforms.size.value=2.6;o.rotation.x=-Math.PI/2;o.position.set(x,y,z);o.userData.water=1;this.live.add(o);this.water=o}
   finish(){ // merge everything that shares a material, and give it real-world texture coordinates
     this.root.updateMatrixWorld(true);const by=new Map();this.root.traverse(o=>{if(o.isMesh){if(!by.has(o.material))by.set(o.material,[]);by.get(o.material).push(o.geometry.index?o.geometry.toNonIndexed().applyMatrix4(o.matrixWorld):o.geometry.clone().applyMatrix4(o.matrixWorld))}});
@@ -182,4 +182,3 @@ function render(t,dt){animate(t);sky.position.copy(cam.position);comp.render();
   if(dt>.05)slow++;else slow=Math.max(0,slow-1);if(slow>45&&!window.KEEP){slow=-1e9;ratio=.8;sun.shadow.mapSize.setScalar(1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}bloom.enabled=false;size()}}
 return{init,setTime,show,render,size,get cam(){return cam},rise,small,get ready(){return ready}}
 })();
-const VILLAS=[]; // every file in models/ adds itself here

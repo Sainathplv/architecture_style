@@ -44,6 +44,7 @@ const M={
   jali:mat('#c9933a',{alphaMap:jaliMap,alphaTest:.5,side:T.DoubleSide,metalness:.7,roughness:.35}),
   still:mat('#0c5f6a',{roughness:.03,metalness:.35,envMapIntensity:1.5,normalMap:ripple,normalScale:new T.Vector2(.14,.14),glow:['#0a9fae',.42]}),
   leather:mat('#8d5f40',{map:plaster,roughness:.5}), sage:mat('#7b8267',{map:plaster,roughness:.95}), ink:mat('#1d211f',{roughness:.35}), slate2:mat('#40575a',{roughness:.5}),
+  carwhite:mat('#e9e7e1',{roughness:.22,metalness:.1,envMapIntensity:1.1}), cargrey:mat('#4a4e4f',{roughness:.25,metalness:.55,envMapIntensity:1.2}), cargreen:mat('#2f4438',{roughness:.22,metalness:.45,envMapIntensity:1.2}), carsand:mat('#a89a83',{roughness:.25,metalness:.45,envMapIntensity:1.2}), carglass:mat('#141b1d',{roughness:.06,metalness:.4,envMapIntensity:1.6}),
   maple:mat('#d8bd97',{map:plaster,roughness:.42}), net:mat('#20261d',{transparent:true,opacity:.26,roughness:1}), baize:mat('#4d6a4a',{map:plaster,roughness:1}), screen:mat('#8fa0a8',{roughness:.5,glow:['#7f98a8',.8,.8]}),
   pond:mat('#16241f',{roughness:.05,metalness:.2,envMapIntensity:.7,normalMap:ripple,normalScale:new T.Vector2(.05,.05)}),
   pave:mat('#ffffff',{map:pavers,land:1}), slate:mat('#6b6660',{map:plaster,land:1}), turf:mat('#ffffff',{map:turf,land:1,roughness:1}), earth:mat('#ffffff',{map:earth,land:1,roughness:1}), road:mat('#3b3a3f',{land:1}),

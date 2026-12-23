@@ -3,7 +3,7 @@
 const Stage=(()=>{
 const T=THREE, small=matchMedia('(max-width:800px),(pointer:coarse)').matches;
 const col=h=>new T.Color(h).convertSRGBToLinear(), lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-let cur=null,city=null,seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let cur=null,city=null,lid=null,seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
 /* ---------- textures: drawn in code, scaled in feet ---------- */
 const tex=(size,feet,fn,srgb=true)=>{const c=document.createElement('canvas');c.width=c.height=size;fn(c.getContext('2d'),size);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/feet,1/feet);if(srgb)t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
@@ -43,6 +43,7 @@ const M={
   lamp:mat('#ffe3b0',{glow:['#ff8b34',2.1,.1]}), star:mat('#5a2c18',{glow:['#ff7420',2.3]}),
   jali:mat('#c9933a',{alphaMap:jaliMap,alphaTest:.5,side:T.DoubleSide,metalness:.7,roughness:.35}),
   still:mat('#0c5f6a',{roughness:.03,metalness:.35,envMapIntensity:1.5,normalMap:ripple,normalScale:new T.Vector2(.14,.14),glow:['#0a9fae',.42]}),
+  maple:mat('#d8bd97',{map:plaster,roughness:.42}), net:mat('#20261d',{transparent:true,opacity:.26,roughness:1}), baize:mat('#4d6a4a',{map:plaster,roughness:1}), screen:mat('#8fa0a8',{roughness:.5,glow:['#7f98a8',.8,.8]}),
   pond:mat('#16241f',{roughness:.05,metalness:.2,envMapIntensity:.7,normalMap:ripple,normalScale:new T.Vector2(.05,.05)}),
   pave:mat('#ffffff',{map:pavers,land:1}), slate:mat('#6b6660',{map:plaster,land:1}), turf:mat('#ffffff',{map:turf,land:1,roughness:1}), earth:mat('#ffffff',{map:earth,land:1,roughness:1}), road:mat('#3b3a3f',{land:1}),
   rock:mat('#ffffff',{map:granite,bumpMap:bump,bumpScale:.12,land:1,roughness:.95}), trunk:mat('#6d503b',{land:1}), city:mat('#6b6f86',{land:1,emissiveMap:windows,glow:['#ffffff',1.5]})};
@@ -134,7 +135,7 @@ class Kit{
     const out=new T.Group();out.add(this.live);
     for(const [m,gs] of by){const n=gs.reduce((t,g)=>t+g.attributes.position.count,0),P=new Float32Array(n*3),N=new Float32Array(n*3),W=new Float32Array(n*2);let i=0;for(const g of gs){P.set(g.attributes.position.array,i*3);N.set(g.attributes.normal.array,i*3);i+=g.attributes.position.count;g.dispose()}
       for(let v=0;v<n;v++){const a=Math.abs(N[v*3]),b=Math.abs(N[v*3+1]),c=Math.abs(N[v*3+2]),x=P[v*3],y=P[v*3+1],z=P[v*3+2];if(b>=a&&b>=c){W[v*2]=x;W[v*2+1]=z}else if(a>c){W[v*2]=z;W[v*2+1]=y}else{W[v*2]=x;W[v*2+1]=y}}
-      const e=new T.BufferGeometry();e.setAttribute('position',new T.BufferAttribute(P,3));e.setAttribute('normal',new T.BufferAttribute(N,3));e.setAttribute('uv',new T.BufferAttribute(W,2));const o=new T.Mesh(e,m);if(m===M.city)city=o;o.castShadow=m!==M.glass&&m!==M.clear&&m!==M.still;o.receiveShadow=true;if(m===M.glass||m===M.clear)o.renderOrder=3;out.add(o)}
+      const e=new T.BufferGeometry();e.setAttribute('position',new T.BufferAttribute(P,3));e.setAttribute('normal',new T.BufferAttribute(N,3));e.setAttribute('uv',new T.BufferAttribute(W,2));const o=new T.Mesh(e,m);if(m===M.city)city=o;o.castShadow=m!==M.net&&m!==M.glass&&m!==M.clear&&m!==M.still;o.receiveShadow=true;if(m===M.glass||m===M.clear)o.renderOrder=3;out.add(o)}
     if(this.leaves.length)out.add(leafMesh(this.leaves));return out}
 }
 const rect=(p,a,b,s,t)=>{p.moveTo(a,s);p.lineTo(b,s);p.lineTo(b,t);p.lineTo(a,t);p.lineTo(a,s)};
@@ -154,7 +155,7 @@ function lawn(test,n=small?9000:34000){ // grass blades wherever test(x,z) is tr
 
 /* ---------- the surrounding land, shared by every model ---------- */
 function world(){
-  const k=new Kit();k.cyl(0,0,2500,2500,-1.7,1,M.earth,64);k.box(-90,-60.5,180,121,-.8,.8,M.turf);k.box(96,-700,30,1400,-.9,.35,M.road);k.box(90,-700,6,1400,-.7,.6,M.slate);
+  const k=new Kit();k.poly([...Array(64)].map((_,i)=>[Math.cos(i/32*Math.PI)*2500,Math.sin(i/32*Math.PI)*2500]),[[[-75,60.6],[11,60.6],[11,102.5],[-75,102.5]]],-1.7,1,M.earth);{const q=new Kit();q.box(-76,60,88,43.5,-1.7,.998,M.earth);lid=q.finish();scene.add(lid)}k.box(-90,-60.5,180,121,-.8,.8,M.turf);k.box(96,-700,30,1400,-.9,.35,M.road);k.box(90,-700,6,1400,-.7,.6,M.slate);
   for(let i=0;i<130;i++){const a=rnd()*6.283,r=560+rnd()*620,h=40+Math.pow(rnd(),2.4)*210,w=26+rnd()*34;k.box(Math.cos(a)*r,Math.sin(a)*r,w,w,-2,h,M.city)}
   for(let i=0;i<20;i++){const a=i*.33+1.6,r=230+rnd()*240,x=Math.cos(a)*r,z=Math.sin(a)*r;if(x>80&&x<140)continue;const s=10+rnd()*20;k.boulder(x,s*.4,z,s*1.4,s,s*1.1);k.boulder(x+s*.6,s*1.35,z+s*.2,s*.7,s*.55,s*.6);k.boulder(x-s*1.2,s*.2,z+s,s*.7,s*.6,s*.7)}
   for(let i=0;i<(small?40:95);i++){const a=rnd()*6.283,r=140+rnd()*330,x=Math.cos(a)*r,z=Math.sin(a)*r;if(x>78&&x<142)continue;const s=5+rnd()*6;k.cyl(x,z,.5,1,-1,s*1.4,M.trunk,6);k.puff(x,s*1.7,z,s,small?90:190,['#4a7a38','#5f8c3f','#3d6b35'][i%3],.72,1.5)}
@@ -175,8 +176,8 @@ function animate(t,flat){U.time.value=t;grade.uniforms.time.value=t%10;if(water)
   P.visible=!quiet&&now.night<.6;if(P.visible){P.userData.s.forEach(([x,y,z,r],i)=>{const h=(y-t*1.5+460000)%46;D.position.set(x+Math.sin(t*.5+r)*3,h,z+Math.cos(t*.4+r)*3);D.rotation.set(t+r,t*.7+r,r);D.scale.setScalar(1);D.updateMatrix();P.setMatrixAt(i,D.matrix)});P.instanceMatrix.needsUpdate=true}
   F.material.uniforms.on.value=clamp((now.t-.93)*16);F.material.uniforms.px.value=ratio*box.clientHeight/900;F.visible=!quiet&&now.t>.93}
 const cache={};
-function show(model){if(cur)cur.g.visible=false;let c=cache[model.id];if(!c){seed=model.seed||23;const k=new Kit(),extra=model.build(k,M,{arch,rect,T,rnd,col})||{};const g=k.finish();if(extra.lawn)g.add(lawn(extra.lawn));scene.add(g);c=cache[model.id]={g,water:k.water,lights:extra.lights||[],quiet:model.quiet}}
-  c.g.visible=true;cur=c;if(city)city.visible=!c.quiet;water=c.water;lights.forEach((l,i)=>{const p=c.lights[i];l.userData.k=p?p[3]||2:0;if(p)l.position.set(p[0],p[1],p[2])});envAt=-9}
+function show(model){if(cur)cur.g.visible=false;let c=cache[model.id];if(!c){seed=model.seed||23;const k=new Kit(),extra=model.build(k,M,{arch,rect,T,rnd,col})||{};const g=k.finish();if(extra.lawn)g.add(lawn(extra.lawn));scene.add(g);c=cache[model.id]={g,water:k.water,lights:extra.lights||[],quiet:model.quiet,pit:model.pit}}
+  c.g.visible=true;cur=c;if(city)city.visible=!c.quiet;lid.visible=!c.pit;water=c.water;lights.forEach((l,i)=>{const p=c.lights[i];l.userData.k=p?p[3]||2:0;if(p)l.position.set(p[0],p[1],p[2])});envAt=-9}
 let slow=0;
 function render(t,dt){animate(t);sky.position.copy(cam.position);comp.render();
   if(dt>.05)slow++;else slow=Math.max(0,slow-1);if(slow>45&&!window.KEEP){slow=-1e9;ratio=.8;sun.shadow.mapSize.setScalar(1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}bloom.enabled=false;size()}}

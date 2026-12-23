@@ -23,12 +23,13 @@ addEventListener('hashchange',()=>swap(location.hash.slice(1)));
 // scroll position -> place along the camera path. Each chapter lingers, then moves on.
 function where(){const a=[...document.querySelectorAll('article')],y=scrollY;let i=0;while(i<a.length-1&&y>=a[i+1].offsetTop)i++;const c=v.chapters,f=Math.min(1,Math.max(0,(y-a[i].offsetTop)/a[i].offsetHeight));here=i;return i>=c.length-1?c[i].at:c[i].at+(c[i+1].at-c[i].at)*smooth(f)}
 let here=0,shown=null;
-function place(){const n=v.path.length-1,u=Math.min(1,Math.max(0,k/n)),i=Math.min(n-1,Math.floor(k)),f=k-i;Stage.cam.position.copy(pc.getPoint(u));Stage.cam.lookAt(tc.getPoint(u));Stage.setTime(v.path[i][2]+(v.path[i+1][2]-v.path[i][2])*f)}
+function place(){const n=v.path.length-1,i=Math.min(n-1,Math.floor(k)),cut=v.path[i+1][3],f=cut?Math.round(k-i):k-i,u=Math.min(1,Math.max(0,(i+f)/n));Stage.cam.position.copy(pc.getPoint(u));Stage.cam.lookAt(tc.getPoint(u));Stage.setTime(v.path[i][2]+(v.path[i+1][2]-v.path[i][2])*f)}
 // a chapter with a film (see README) plays it in place of the 3D view
 function films(){const f=v.chapters[here].film||null;if(f===shown)return;shown=f;const el=$('film');el.hidden=!f;if(f){el.src=f;el.play().catch(()=>{});el.onerror=()=>el.hidden=true}else{el.pause();el.removeAttribute('src')}}
 // a chapter with a photo dissolves from the 3D view into it while the camera rests there; returns true once it covers the view
 function photos(){let full=false;for(const el of $('photos').children){const d=live?Math.abs(k-v.chapters[el.dataset.i].at):+el.dataset.i===here?0:9,rest=!live||calm||clock-riseAt>3.6;
-  const o=rest&&el.complete&&el.naturalWidth?Math.min(1,Math.max(0,(.34-d)/.2)):0;el.style.opacity=o;el.style.visibility=o?'visible':'hidden';if(o===1)full=true}return full}
+  let q=(.34-d)/.2;if(live){const A=v.chapters[el.dataset.i].at,P=v.path;if(P[A][3]&&k<A&&k>A-1)q=(k-A+.65)/.3;if(P[A+1]&&P[A+1][3]&&k>=A&&k<A+1)q=1} // a "cut" goes from photo to photo
+  const o=rest&&el.complete&&el.naturalWidth?Math.min(1,Math.max(0,q)):0;el.style.opacity=o;el.style.visibility=o?'visible':'hidden';if(o===1)full=true}return full}
 function frame(ms){requestAnimationFrame(frame);const t=ms/1000,dt=Math.min(.5,t-last);last=t;if(document.hidden||window.HOLD)return;
   const end=$('after').offsetTop;if(playing){playing+=dt;pos=Math.min(end-innerHeight,pos+(end-innerHeight)/(v.chapters.length*8)*dt);scrollTo(0,pos);if(pos>=end-innerHeight-1)stop()}
   films();if(!live){here=0;where();photos();return}if(scrollY>end||!$('film').hidden)return;clock+=dt;

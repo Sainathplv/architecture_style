@@ -22,7 +22,7 @@ Run it locally with `python3 -m http.server` in this folder.
 
 ## Explore in 3D
 
-`explore.js` opens from the button on the page, or directly at `#explore`. It lifts off the floors, lets you step into rooms and look around, and switches between day and evening. Each house turns it on with an `explore` block in its model file: cut heights, the rooms on each level and, where the automatic standing point isn't good, a hand-set view. Rooms and furniture come from the `*-plan.js` file, so the plan and the 3D view stay in step.
+`explore.js` opens from the button on the page, or directly at `#explore`. It lifts off the floors, lets you step into rooms and look around, and switches between day and evening. Each house turns it on with an `explore` block in its model file: cut heights, the rooms on each level and, where the automatic standing point isn't good, a hand-set view. Rooms and furniture come from the `*-plan.js` file, so the plan and the 3D view stay in step. "See the photo" uses `photos/terraces-room-LEVEL-ID.jpg`, made from the matching `keyframes/room-*.jpg`, unless the `explore` block names another photo.
 
 ## Add a house model
 

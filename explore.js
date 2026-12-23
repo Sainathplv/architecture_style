@@ -19,7 +19,7 @@ function stand(l,id){
   let dx=s?sx/s-p[0]:0,dz=s?sz/s-p[1]:0;if(Math.hypot(dx,dz)<1.2){dx=r.w>=r.h?(p[0]>mx?-1:1):0;dz=dx?0:(p[1]>my?-1:1)}
   const w=X.view[l.id+'-'+id]||(id!=='club'&&X.view[id]);if(w){p=[w[0],w[1]];dx=w[2]-w[0];dz=w[3]-w[1]}
   if(low!==undefined&&low){p=[r.x+r.w-6,r.y+25.6];dx=-1;dz=-.12}
-  return{id,name:r.name,note:r.note,size:`${r.w} × ${r.h} ft`,area:r.w*r.h,eye:new T.Vector3(ox+p[0],y+EYE,oz+p[1]),yaw:Math.atan2(dx,dz),pitch:-.08,tag:new T.Vector3(ox+mx,y+3,oz+my),rect:[ox+r.x,oz+r.y,r.w,r.h],y,photo:X.photos[l.id+'-'+id]||(l.id==='club'&&id==='hall'?'':(l.id==='ground'||id==='den'||l.id==='club')?X.photos[id]:'')}}
+  return{id,name:r.name,note:r.note,size:`${r.w} × ${r.h} ft`,area:r.w*r.h,eye:new T.Vector3(ox+p[0],y+EYE,oz+p[1]),yaw:Math.atan2(dx,dz),pitch:-.08,tag:new T.Vector3(ox+mx,y+3,oz+my),rect:[ox+r.x,oz+r.y,r.w,r.h],y,photo:X.photos[l.id+'-'+id]||`room-${l.id}-${id}`}}
 const outside=s=>{const e=new T.Vector3(...s.at);e.y+=EYE;const d=new T.Vector3(...s.look).sub(e);return{...s,size:'',area:1e4,eye:e,yaw:Math.atan2(d.x,d.z),pitch:Math.atan2(d.y,Math.hypot(d.x,d.z)),tag:new T.Vector3(s.at[0],s.at[1]+3,s.at[2])}};
 
 /* ---------- the view from above ---------- */

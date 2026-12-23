@@ -53,7 +53,8 @@ VILLAS.push({id:'terraces',seed:41,quiet:true,pit:true,name:'Garden Terraces',fo
   for(const [x,z,s,y] of [[12,8,.42,15.6],[95,14,.44,15.6],[70,20,.4,28.2],[8,18,.4,28.2]]){const h=11*s;k.cyl(ox+x,oz+z,.12,.22,y,h,M.trunk,7);for(let i=0;i<5;i++)k.puff(ox+x+Math.cos(i*2.4)*1.6*(i?1:0),y+h+.6+i*.35,oz+z+Math.sin(i*2.4)*1.6*(i?1:0),1.5,110,G[i%5],.75,.42)}
   // terrace seats and screens
   for(const [x,z,y] of [[40,5.5,15.6],[92,30,15.6],[34,19.5,28.2]]){k.box(ox+x,oz+z,8,2.8,y,1.3,M.linen);k.box(ox+x,oz+z+2.4,8,.8,y,2.6,M.linen);k.box(ox+x+2,oz+z-3.6,4,2,y+.9,.25,M.lime);k.box(ox+x+2.6,oz+z-3.2,2.8,1.2,y,.9,M.dark)}
-  /* plinth, floors, the tree court */
+  /* plinth, floors, the tree court, and the first-floor walk beside it */
+  k.box(ox+42,oz+26,20,4,14.9,1.1,M.wood);k.box(ox+42,oz+26,20,4,16,.04,M.lime);
   k.poly(hole(ox-1,oz-1,ox+105,oz+55),[court],0,2.4,M.lime);k.box(ox+41.5,oz+25.5,21,13,0,1.9,M.pond);rim(0,2.42,M.lime);
   k.box(ox+43.5,oz+28.5,8,7,0,3,M.lime);k.box(ox+44,oz+29,7,6,3,.12,M.soil);
   {const x=ox+47.5,z=oz+32;k.limb([x,2.6,z],[x+.4,7,z+.1],.62,.5);const J=[x+.4,7,z+.1];for(const [a,l] of [[.2,5],[1.5,6.4],[2.8,5.4],[4,7],[5.2,6]]){const m=[J[0]+Math.cos(a)*1.9,7+l*.5,J[2]+Math.sin(a)*1.6];k.limb(J,m,.42,.3);for(const e of [-.5,.5]){const q=[m[0]+Math.cos(a+e)*2,m[1]+l*.55,m[2]+Math.sin(a+e)*1.6];k.limb(m,q,.28,.14);k.puff(q[0],q[1]+.6,q[2],1.8,170,'#4d6b38',.6,.62);k.puff(q[0],q[1]+1.3,q[2],1.5,44,'#faf6ea',.5,.3)}}}

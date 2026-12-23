@@ -12,7 +12,7 @@ function plan(){
  if(tab==='first')h+=tr(104,0,[42,7.2,'North terrace, 12 ft deep'])+'<text transform="translate(94.6 34) rotate(90)" font-size="1.7">East terrace, 20 ft deep</text>';
  if(tab==='second')h+=tr(84,12,[31,20.2,'Top terrace, 14 ft deep'])+'<text transform="translate(73.6 40) rotate(90)" font-size="1.7">East terrace, 22 ft deep</text>';
  h+=rs.map(r=>{const cx=r.x+r.w/2,cy=r.y+r.h/2,small=r.s||r.w<11,fs=r.s?1.35:z,max=r.w/(fs*.56),ln=[];for(const w of r.name.split(' ')){const l=ln.length-1;if(l>=0&&(ln[l]+' '+w).length<=max)ln[l]+=' '+w;else ln.push(w)}
-  const dim=`${r.w} × ${r.h}`,rows=r.id==='hall'&&!st?[]:st||small?ln:[...ln,dim];
+  const dim=`${r.w} × ${r.h}`,rows=r.id==='hall'&&tab==='club'?[]:st||small?ln:[...ln,dim];
   const fu=st?'':P.FURN[tab].filter(q=>q[0]>=r.x&&q[0]<r.x+r.w&&q[1]>=r.y&&q[1]<r.y+r.h).map(q=>`<rect x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[3]}" rx=".4" style="fill:#23281d;fill-opacity:.08;stroke:#23281d;stroke-opacity:.35;stroke-width:.12"/>`).join('');
   const ex=st?'':r.id==='court'&&tab==='ground'?'<rect x="42.4" y="26.4" width="19.2" height="11.2" style="fill:#6f8f8a"/><rect x="43.5" y="28.5" width="8" height="7" style="fill:#a9c08c"/><circle cx="47.5" cy="32" r="4.4" fill="#5d7a40" fill-opacity=".7"/>':r.id==='stair'?[...Array(13)].map((_,i)=>`<path d="M${23+i*.95} 27v4.4" stroke="${I}" stroke-width=".12"/>`).join('')+`<path d="M36.6 27h4.6v4.8h-4.6zl4.6 4.8m0-4.8l-4.6 4.8" fill="none" stroke="${I}" stroke-width=".15"/>`:'';
   const ty=r.id==='stair'&&!st?cy+3.1:cy;

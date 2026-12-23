@@ -1,6 +1,6 @@
 VILLAS.push({id:'terraces',seed:41,quiet:true,pit:true,name:'Garden Terraces',font:"Marcellus,'Iowan Old Style',Georgia,serif",accent:'#d5dcb4',ground:'#2a3122',plan:'plans/terraces/index.html',
  line:'Three long levels of earth and stone, stepping down through gardens to still water.',
- facts:[['₹13.7 cr','estimated, land not included'],['10,200 sq ft','built-up on three levels'],['6','suites, each with its own bath'],['5,000 sq ft','of garden terraces'],['5,200 sq ft','optional play pavilion, costed separately']],
+ facts:[['₹14.1 cr','estimated for the house, land not included'],['10,200 sq ft','built-up on three levels'],['6','suites, each with its own bath'],['5,000 sq ft','of garden terraces'],['+ ₹3.2 cr','for the 5,200 sq ft play pavilion']],
  path:[[[64,9,-55],[-20,14,10],.24],[[46,8,-52],[-20,13,6],.26],[[24,5.6,-49],[-26,12,4],.28],[[2,8,-24],[-8,8.5,8],.3],[[5.5,7.7,-2.6],[-26,6.6,13],.33],[[4.5,7.8,26.5],[-30,9.5,25],.36],[[-6,46,-34],[-26,24,12],.44],[[34,58,-44],[-26,16,16],.5],[[6.5,21.6,1],[-44,19.5,-7],.6],[[92,36,20],[0,10,56],.5],[[110,17,73],[0,6,74],.42],[[8.2,8,85.5],[-60,-2.5,82.5],.34,1],[[50.6,7,79],[31,3.4,63.5],.4,1],[[27.6,7.8,94.5],[56,5,90],.4,1],[[70,17,-56],[-18,14,8],.84,1]],
  chapters:[
   {at:0,photo:'photos/terraces-0.jpg',title:'Garden Terraces',text:'A house you see as a garden first. Each level steps back, and planting softens every edge.'},
@@ -12,7 +12,7 @@ VILLAS.push({id:'terraces',seed:41,quiet:true,pit:true,name:'Garden Terraces',fo
   {at:10,photo:'photos/terraces-club.jpg',title:'The play pavilion',text:'A second building along the south side, for noise, sport and late nights. The house stays quiet.'},
   {at:11,photo:'photos/terraces-hall.jpg',title:'Badminton and cricket, together',text:'A full doubles court and a full-length net, side by side under one tall roof.'},
   {at:12,photo:'photos/terraces-game.jpg',title:'The game room',text:'Pool, cards and consoles, with the garden on two sides.'},
-  {at:13,photo:'photos/terraces-theatre.jpg',title:'Twelve seats, no neighbours',text:'The theatre has no windows and sits well away from every bedroom.'},
+  {at:13,photo:'photos/terraces-theatre.jpg',title:'Eight seats, no neighbours',text:'The theatre has no windows and sits well away from every bedroom.'},
   {at:14,photo:'photos/terraces-10.jpg',title:'Evening',text:'When the lamps come on, the walls hold the last warmth of the day.'}],
  build(k,M,{rect,rnd,rect:RC}){
   k.dull=M.pond;let ox=TERRACES.HX-90,oz=TERRACES.HY-60.5;const P=TERRACES,PI=0,G=['#566f3c','#66803f','#46602f','#728a55','#3f5a30'],hole=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]];

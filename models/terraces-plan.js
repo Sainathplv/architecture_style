@@ -54,7 +54,7 @@ club:{label:'Play pavilion',w:130,d:40,x0:0,y0:0,y:1,h:11,rooms:[
  R('club','Viewing lounge',84,0,16,26,'Sofas and a juice bar behind glass, looking down into the hall.','live',{n:'glass'}),
  R('chg','Changing and showers',84,26,16,14,'Two showers, lockers and kit storage.','wet',{s:'slit'}),
  R('game','Game room',100,0,30,20,'Pool table, card table and consoles, opening to the garden on two sides.','live',{n:'glass',e:'glass'}),
- R('thr','Home theatre',100,20,30,20,'Two rows, twelve seats and no windows. It is far enough from the bedrooms for real volume.','util',{e:'solid',s:'solid'})],
+ R('thr','Home theatre',100,20,30,20,'Two rows, eight deep seats and no windows. It is far enough from the bedrooms for real volume.','util',{e:'solid',s:'solid'})],
  open:['club-game'],door:['hall-club','club-chg','club-thr','hall-chg']}};
 // furniture: x,y,w,d,height,colour key
 const FURN={ground:[[6,6,8,7,2,'linen'],[2,2,3,12,6,'wood'],[2,20,6,3,2.6,'lime'],[25,6,3.5,14,2.5,'linen'],[31,11,5,5,1.3,'wood'],[43,8,.7,10,6,'wood'],

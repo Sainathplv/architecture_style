@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Hyderabad dream house</title>
+<meta name="claude:search" content="An interactive concept design for a five-bedroom luxury villa on a 50-cent east-facing plot in Hyderabad. Turn a 3D model, lift off floors, tap rooms on the floor plans and adjust a construction budget in crore. Peacock teal, rani pink and brass, with Deccani arches. Also a house plan, villa design, Vastu plan or building cost calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Rozha+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#062a30);--ink:light-dark(#10292d,#eef6f4);--soft:light-dark(#4a6064,#b3cbcb);--line:light-dark(#cfdcdb,#24545b);--teal:light-dark(#00616a,#46c2c4);--pink:light-dark(#c2185b,#ff7aac);--panel:light-dark(#fff3d9,#0c3b42);--wall:light-dark(#10292d,#f3ece0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Rozha One',Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,3.8vw,42px);margin-bottom:12px}h3{font-size:22px;margin-bottom:6px}p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+header{background:#00545c;color:#fff;padding:24px max(5vw,16px)}header .in{display:flex;flex-wrap:wrap;gap:10px 48px;align-items:end;justify-content:space-between}header p{margin:0;max-width:46ch}
+#stage{position:relative;height:min(64vh,680px);min-height:380px;background:#c9e8e6 url(poster.jpg) center/cover}
+#box{position:absolute;inset:0}#box canvas{display:block;touch-action:pan-y;cursor:grab}#box:focus-visible{outline:3px solid #c2185b;outline-offset:-3px}
+#zoom{position:absolute;right:16px;top:16px;display:grid;gap:6px}#zoom button{width:44px;background:#fff;color:#00545c;font-size:22px;border:0}
+.bar{background:#00545c;color:#fff;padding:12px max(5vw,16px)}.bar .in{display:flex;flex-wrap:wrap;gap:10px 28px}
+.set{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0}
+button{font:500 16px/1.2 Hind,sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#ffc246;color:#10292d;border-color:#ffc246}:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.facts b{display:block;font:400 clamp(28px,3.6vw,42px)/1.1 'Rozha One',serif;color:var(--teal)}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;margin-top:20px;align-items:start}.scroll{overflow-x:auto}.scroll svg{display:block;width:100%;min-width:720px;height:auto}
+#info{border-top:4px solid var(--pink);padding-top:14px}#info b{font-size:18px;color:var(--pink);font-weight:600}
+svg text{font-family:Hind,sans-serif;fill:#10292d;text-anchor:middle;pointer-events:none}svg .rm{cursor:pointer}svg .rm:hover>rect,svg .rm:focus>rect,svg .on>rect{fill:#ffc246}svg .rm:focus{outline:none}
+.pinkband{background:#a81450;color:#fff}.five{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:26px}.five p{margin:0}.lead{grid-column:span 2}.lead h3{font-size:32px}.lead p{font-size:19px}
+.sw{display:flex;margin-top:34px;flex-wrap:wrap}.sw div{flex:1 1 150px;padding:52px 14px 12px;font-weight:500;line-height:1.3}
+.cost{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);margin-top:20px}
+label{display:block;font-weight:500}fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:600;padding:0;margin-bottom:8px}input[type=range]{width:100%;height:44px;accent-color:#c2185b}input[type=checkbox]{width:22px;height:22px;accent-color:#c2185b;margin:0 10px 0 0;vertical-align:-4px}.ck label{padding:9px 0}
+#tot{font:400 clamp(44px,6vw,68px)/1 'Rozha One',serif;color:var(--teal)}#msg{font-weight:600;min-height:1.6em}
+.g{position:relative;height:22px;background:var(--line);margin:30px 0 34px}.g i{position:absolute;inset:0 25% 0 50%;background:#ffc246}.g u{position:absolute;top:-7px;bottom:-7px;width:6px;margin-left:-3px;background:var(--pink)}.g span{position:absolute;top:26px;transform:translateX(-50%);font-size:14px;white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:12px;align-items:center;padding:6px 0;line-height:1.25}.row i{display:block;height:16px;background:var(--teal)}.row b{text-align:right;font-weight:600}
+.warm{background:var(--panel)}.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}li{margin-bottom:10px}ul,ol{padding-left:22px;margin:12px 0 0}a{color:var(--teal)}footer{font-size:15px;color:var(--soft)}
+@media(max-width:820px){.plan,.cost,.two{grid-template-columns:minmax(0,1fr)}.facts,.five{grid-template-columns:1fr 1fr}#info{grid-row:1;min-height:150px}}
+@media(max-width:560px){.five{grid-template-columns:minmax(0,1fr)}.lead{grid-column:auto}.row{grid-template-columns:minmax(0,1fr) 5em}.row span{grid-column:1/-1}}
+</style></head><body>
+<header><div class="in"><h1>A peacock-tiled villa for Hyderabad</h1><p>Five bedrooms around an open courtyard, entered through three giant Deccani arches. Drag the house to turn it.</p></div></header>
+<div id="stage"><div id="box" tabindex="0" role="img" aria-label="3D model of the villa. Use the left and right arrow keys to turn it."></div><div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
+<div class="bar"><div class="in">
+<div class="set" id="views" role="group" aria-label="View"><button data-v="front">Entrance</button><button data-v="pool">Pool side</button><button data-v="above">From above</button></div>
+<div class="set" id="levels" role="group" aria-label="Floors shown"><button data-v="all" aria-pressed="true">Whole house</button><button data-v="first">Inside first floor</button><button data-v="ground">Inside ground floor</button></div>
+<div class="set" id="lights" role="group" aria-label="Time of day"><button data-v="day" aria-pressed="true">Morning</button><button data-v="dusk">Dusk</button></div></div></div>
+
+<section class="band"><div class="in facts"><div><b>50 cents</b>plot, 121 × 180 ft, with the road on the east</div><div><b id="ba"></b>built-up over two floors and a roof pavilion</div><div><b>5 + 5</b>bedrooms, each with its own bath, plus a powder room</div><div><b id="tc"></b>estimated build and interiors, land not included</div></div></section>
+
+<section class="band warm"><div class="in"><h2>The rooms wrap around an open courtyard</h2><p>Tap a room to see its size and purpose. North is up and the road is on the right.</p>
+<div class="set" id="tabs" role="group" aria-label="Plan"><button data-v="ground" aria-pressed="true">Ground floor</button><button data-v="first">First floor</button><button data-v="roof">Roof</button><button data-v="site">Whole plot</button></div>
+<div class="plan"><div class="scroll"><svg id="svg" role="group" aria-label="Floor plan"></svg></div><div id="info" aria-live="polite"></div></div></div></section>
+
+<section class="band pinkband"><div class="in"><h2>Spend the drama in five places, stay calm elsewhere</h2>
+<div class="five"><div class="lead"><h3>The great entrance</h3><p>Three pointed arches, one inside the other, in pearl lime plaster, peacock tile and rani pink. The outer one is 36 ft tall. A narrow strip of water leads you in from the gate.</p></div>
+<div><h3>The pool wall</h3><p>Four two-storey arches in the living room open to a 50 ft pool.</p></div>
+<div><h3>The courtyard</h3><p>A frangipani over teal water, open to the sky. It pulls hot air up and out of the house.</p></div>
+<div><h3>The brass jali</h3><p>A star-pattern screen shades the cinema by day and glows by night.</p></div>
+<div><h3>The peacock vault</h3><p>A tiled vault crowns the roof pavilion, visible from the street.</p></div></div>
+<div class="sw"><div style="background:#f6eee2;color:#10292d">Pearl lime plaster</div><div style="background:#0b6f76">Peacock ceramic tile</div><div style="background:#d42a6b">Rani pink plaster</div><div style="background:#c8953a;color:#10292d">Aged brass</div><div style="background:#dcb7a4;color:#10292d">Local pink granite</div><div style="background:#70432a">Reclaimed teak</div></div></div></section>
+
+<section class="band"><div class="in"><h2>What your ₹10–15 crore buys</h2><p>Change the size, plot and finish to see the total move. The rates are planning assumptions, not quotes.</p>
+<div class="cost"><div>
+<fieldset><legend>Plot size</legend><div class="set" id="plot"><button data-v="35">35 cents</button><button data-v="50">50 cents</button><button data-v="70">70 cents</button><button data-v="100">1 acre</button></div></fieldset>
+<fieldset><legend>Finish</legend><div class="set" id="fin"><button data-v="0">Elegant</button><button data-v="1">Signature</button><button data-v="2">Palatial</button></div><p id="fn" style="margin:8px 0 0"></p></fieldset>
+<label for="area">Built-up area: <span id="av"></span></label><input type="range" id="area" min="8000" max="18000" step="500">
+<fieldset class="ck" id="opts"><legend>Extras</legend></fieldset></div>
+<div><div id="tot" aria-live="polite"></div><div id="msg"></div><div class="g"><i></i><u id="mk"></u><span style="left:0;transform:none">₹0</span><span style="left:50%">₹10 cr</span><span style="left:75%">₹15 cr</span></div><div id="rows"></div></div></div></div></section>
+
+<section class="band warm"><div class="in two"><div><h2>Why 50 cents</h2><p>At 35 cents the house fits, but the pool and gardens feel squeezed. At 1 acre, walls, paving and planting add about ₹1 crore, and none of that makes the house better. Between them, 50 cents leaves over 60% of the ground open.</p><p>If you find a good 70-cent plot, keep this same house and give the extra land to mango trees and a lawn.</p></div>
+<div><h2>How it follows Vastu</h2><ul><li>Main door at the centre of the east wall</li><li>Pooja in the north-east, kitchen in the south-east</li><li>Owners’ suite in the south-west, guests in the north-west</li><li>Open courtyard at the centre, with the lighter, lower corner to the north-east</li></ul><p style="margin-top:12px">Vastu guides disagree on some points, such as the exact door position. If your family follows one consultant, show them this plan before it is finalised.</p></div></div></section>
+
+<section class="band"><div class="in"><h2>Before you buy land or sign anyone</h2><div class="two"><ol><li><b>Check the plot’s papers.</b> Have a property lawyer confirm clear title, residential zoning, and that it is outside any lake buffer or full tank level.</li><li><b>Confirm the building rules.</b> Telangana amended them in March 2026. I could not confirm the current setbacks for this plot size, so an architect must check the margins, carport and staff block.</li><li><b>Test the soil and water.</b> Rock can sharply raise the cost of digging the pool, sump and foundation.</li></ol>
+<ol start="4"><li><b>Hire an architect and a structural engineer.</b> This is a concept, not a construction drawing. The tall arches and two-storey living room need proper engineering.</li><li><b>Get three itemised quotes.</b> Ask each contractor to price the same quantities and brands, with GST shown.</li><li><b>Hold back the contingency.</b> Release it only for real surprises, not upgrades.</li></ol></div>
+<footer style="margin-top:36px"><p>Published Hyderabad villa rates run about ₹2,300–3,500 per sq ft (<a href="https://www.nobroker.in/blog/construction-cost-in-hyderabad">NoBroker, 2026</a>). This estimate assumes more because of the arches, tall spaces, Italian marble and full interiors. Vastu positions follow <a href="https://www.godrejproperties.com/blog/vastu-plan-for-east-facing-houses">Godrej Properties</a>, <a href="https://www.bajajfinserv.in/east-facing-house-vastu-plan">Bajaj Finserv</a> and <a href="https://www.ultratechcement.com/malayalam/for-homebuilders/home-building-explained-single/planning/east-facing-house-vastu-plan">UltraTech</a>. Rule change: <a href="https://www.gktoday.in/telangana-revises-building-rules-and-tdr-requirements/">GKToday</a>.</p></footer></div></section>
+<script src="house.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="model.js"></script><script src="page.js"></script></body></html>

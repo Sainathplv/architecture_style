@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Dream villas Hyderabad</title>
+<meta name="claude:search" content="A cinematic 3D website of three dream villa concepts for Hyderabad: Peacock Courtyard, Moon Gate and Boulder House. Scroll or press play to fly through each house from daylight to a night of lanterns and fireworks, then switch models. An architecture showcase, house tour or scroll-driven property film.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071a1d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Jost:wght@300;400&family=Rozha+One&family=Yatra+One&display=swap"><link rel="stylesheet" href="style.css"></head><body>
+<div id="stage"><div id="view" role="img" aria-label="Moving 3D view of the villa"></div><video id="film" muted loop playsinline hidden></video><div id="veil"></div></div>
+<nav aria-label="House models"><div id="models"></div><button id="play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>Play the film</span></button></nav>
+<main id="tour"></main>
+<section id="after"><div class="in"><div id="sum"></div><h2>Three ways to live here</h2><div id="cards"></div><p class="note">All three are concepts for a 50-cent plot, priced with the same planning rates, not quotes. Moon Gate and Boulder House don’t have room-by-room plans yet. An architect and a structural engineer must check any design before you build.</p></div></section>
+<script>window.addEventListener('error',e=>{if(e.target.tagName==='SCRIPT')document.body.classList.add('flat')},true)</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Water.js"></script>
+<script src="engine.js"></script>
+<!-- one line per house model -->
+<script src="models/peacock-plan.js"></script><script src="models/peacock.js"></script>
+<script src="models/moonstone.js"></script>
+<script src="models/boulder.js"></script>
+<script src="app.js"></script></body></html>

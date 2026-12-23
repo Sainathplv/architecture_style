@@ -1,0 +1,41 @@
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,T=window.THREE;
+let v=VILLAS[0],pc,tc,k=0,goal=0,playing=0,last=0,riseAt=-1e9,clock=0;
+const smooth=t=>t*t*(3-2*t);
+$('models').innerHTML=VILLAS.map(m=>`<button data-m="${m.id}">${m.name}</button>`).join('');
+$('cards').innerHTML=VILLAS.map(m=>`<button data-m="${m.id}" style="background-image:url(stills/${m.id}.jpg)"><span><b style="font-family:${m.font.replace(/"/g,"'")}">${m.name}</b>${m.line}</span></button>`).join('');
+let live=false;try{if(!T)throw 0;Stage.init($('view'));live=true}catch(e){document.body.classList.add('flat');console.warn('3D unavailable',e)}
+
+function choose(id,top=true){
+  v=VILLAS.find(m=>m.id===id)||VILLAS[0];stop();const r=document.documentElement.style;r.setProperty('--accent',v.accent);r.setProperty('--ground',v.ground);r.setProperty('--font',v.font);
+  document.querySelectorAll('#models button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v.id));
+  $('tour').innerHTML=v.chapters.map((c,i)=>`<article><div><h${i?2:1}>${c.title}</h${i?2:1}><p>${c.text}</p></div></article>`).join('');
+  $('sum').innerHTML=`<h2>${v.line}</h2><dl>${v.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>${v.plan?`<div><a class="btn" href="${v.plan}">See the floor plans and budget</a></div>`:''}`;
+  $('stage').style.backgroundImage=live?'':`url(stills/${v.id}.jpg)`;
+  if(top)scrollTo(0,0);if(!live)return;
+  Stage.show(v);const V=a=>new T.Vector3(...a);pc=new T.CatmullRomCurve3(v.path.map(p=>V(p[0])),false,'centripetal');tc=new T.CatmullRomCurve3(v.path.map(p=>V(p[1])),false,'centripetal');
+  k=goal=where();riseAt=calm?-1e9:clock;place()
+}
+const swap=id=>{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);$('veil').classList.add('on');setTimeout(()=>{choose(id);requestAnimationFrame(()=>$('veil').classList.remove('on'))},calm?0:460)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)swap(b.dataset.m)});
+addEventListener('hashchange',()=>swap(location.hash.slice(1)));
+
+// scroll position -> place along the camera path. Each chapter lingers, then moves on.
+function where(){const a=[...document.querySelectorAll('article')],y=scrollY;let i=0;while(i<a.length-1&&y>=a[i+1].offsetTop)i++;const c=v.chapters,f=Math.min(1,Math.max(0,(y-a[i].offsetTop)/a[i].offsetHeight));here=i;return i>=c.length-1?c[i].at:c[i].at+(c[i+1].at-c[i].at)*smooth(f)}
+let here=0,shown=null;
+function place(){const n=v.path.length-1,u=Math.min(1,Math.max(0,k/n)),i=Math.min(n-1,Math.floor(k)),f=k-i;Stage.cam.position.copy(pc.getPoint(u));Stage.cam.lookAt(tc.getPoint(u));Stage.setTime(v.path[i][2]+(v.path[i+1][2]-v.path[i][2])*f)}
+// a chapter with a film (see README) plays it in place of the 3D view
+function films(){const f=v.chapters[here].film||null;if(f===shown)return;shown=f;const el=$('film');el.hidden=!f;if(f){el.src=f;el.play().catch(()=>{});el.onerror=()=>el.hidden=true}else{el.pause();el.removeAttribute('src')}}
+function frame(ms){requestAnimationFrame(frame);const t=ms/1000,dt=Math.min(.5,t-last);last=t;if(document.hidden||window.HOLD)return;
+  const end=$('after').offsetTop;if(playing){playing+=dt;pos=Math.min(end-innerHeight,pos+(end-innerHeight)/(v.chapters.length*8)*dt);scrollTo(0,pos);if(pos>=end-innerHeight-1)stop()}
+  films();if(!live||scrollY>end||!$('film').hidden)return;clock+=dt;
+  goal=where();k=calm?v.chapters[here].at:k+(goal-k)*(1-Math.exp(-dt*4));const r=(clock-riseAt)/3.2;Stage.rise.constant=r<1?-1+62*smooth(Math.max(0,r)):500;place();Stage.render(calm?20:clock,t-prev);prev=t}
+let prev=0,pos=0;
+function stop(){if(!playing)return;playing=0;document.body.classList.remove('playing');$('play').querySelector('span').textContent='Play the film'}
+$('play').onclick=()=>{if(playing)return stop();if(scrollY>$('after').offsetTop-innerHeight*1.2)scrollTo(0,0);pos=scrollY;playing=1;document.body.classList.add('playing');$('play').querySelector('span').textContent='Stop'};
+for(const e of ['wheel','touchstart','keydown'])addEventListener(e,x=>{if(playing&&(e==='wheel'||!x.target.closest?.('nav')))stop()},{passive:true});
+if(calm)$('play').hidden=true;
+choose(location.hash.slice(1));
+window.TOUR={still(id,at){if(v.id!==id)choose(id);k=at;Stage.rise.constant=500;place();Stage.render(20,0)}};
+requestAnimationFrame(frame);
+}

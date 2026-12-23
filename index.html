@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Dream villas Hyderabad</title>
-<meta name="claude:search" content="A cinematic website for Garden Terraces, a stepped, planted villa design for Hyderabad with five bedrooms, a tree court and a pool. Scroll or press play to move through the house from morning to dusk, then open the floor plans and budget. Includes three earlier villa concepts. An architecture showcase, house tour or scroll-driven property film.">
+<meta name="claude:search" content="A cinematic website for Garden Terraces, a stepped, planted villa design for Hyderabad with five bedrooms, a tree court and a pool. Scroll or press play to move through the house from morning to dusk. Explore in 3D lifts off each floor, lets you step into rooms and look around in 360 degrees, by day or evening. Includes three earlier villa concepts. An architecture showcase, house tour or scroll-driven property film.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b2016">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Marcellus&family=Jost:wght@300;400&family=Rozha+One&family=Yatra+One&display=swap"><link rel="stylesheet" href="style.css"></head><body>
 <div id="stage"><div id="view" role="img" aria-label="Moving 3D view of the villa"></div><div id="photos" aria-hidden="true"></div><video id="film" muted loop playsinline hidden></video><div id="veil"></div></div>
-<nav aria-label="House models"><div id="models"></div><button id="play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>Play the film</span></button></nav>
+<nav aria-label="House models"><div id="models"></div><div class="go"><button id="open" class="btn" data-ex hidden>Explore in 3D</button><button id="play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>Play the film</span></button></div></nav>
 <main id="tour"></main>
 <section id="after"><div class="in"><div id="sum"></div><h2>Earlier ideas</h2><div id="cards"></div><p class="note">All four houses are concepts for a 50-cent plot, priced with the same planning rates, not quotes. The photographs of Garden Terraces are computer-generated from its 3D model. Moon Gate and Boulder House don’t have room-by-room plans. An architect and a structural engineer must check any design before you build.</p></div></section>
 <script>const VILLAS=[]; // every file in models/ adds itself here
@@ -17,4 +17,4 @@ window.addEventListener('error',e=>{if(e.target.tagName==='SCRIPT')document.body
 <script src="models/peacock-plan.js"></script><script src="models/peacock.js"></script>
 <script src="models/moonstone.js"></script>
 <script src="models/boulder.js"></script>
-<script src="app.js"></script></body></html>
+<script src="explore.js"></script><script src="app.js"></script></body></html>

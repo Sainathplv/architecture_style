@@ -12,12 +12,17 @@ Run it locally with `python3 -m http.server` in this folder.
 | --- | --- |
 | `engine.js` | Sky, time of day, materials, planting, water, lanterns, fireworks and building helpers |
 | `models/*.js` | One house each: name, text, facts, camera path and geometry |
+| `explore.js` | The interactive floor-by-floor view |
 | `app.js` | Scroll, model switching, autoplay and film slots |
 | `keyframes/` | 1920 × 1080 stills, named `model-pathposition` (`7_9` means 7.9), for Higgsfield |
 | `photos/` | Photoreal stills made from the keyframes with GPT Image 2.6 |
 | `films/` | Finished clips go here |
 | `plans/terraces/` | Floor plans, Vastu notes and budget for Garden Terraces |
 | `plans/peacock/` | Floor plans, 3D cutaway and budget calculator for Peacock Courtyard |
+
+## Explore in 3D
+
+`explore.js` opens from the button on the page, or directly at `#explore`. It lifts off the floors, lets you step into rooms and look around, and switches between day and evening. Each house turns it on with an `explore` block in its model file: cut heights, the rooms on each level and, where the automatic standing point isn't good, a hand-set view. Rooms and furniture come from the `*-plan.js` file, so the plan and the 3D view stay in step.
 
 ## Add a house model
 

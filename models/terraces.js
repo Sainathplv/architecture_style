@@ -19,6 +19,15 @@ VILLAS.push({id:'terraces',seed:41,quiet:true,pit:true,name:'Garden Terraces',fo
   {at:16,photo:'photos/terraces-game.jpg',title:'One table, two games',text:'The pool table takes a table tennis top. Behind it, two recliners face the PlayStation wall.'},
   {at:17,photo:'photos/terraces-theatre.jpg',title:'Eight recliners, no neighbours',text:'Four lie fully back in front, and four sit upright on a raised row behind.'},
   {at:18,photo:'photos/terraces-10.jpg',title:'Evening',text:'When the lamps come on, the walls hold the last warmth of the day.'}],
+ // Explore in 3D: cut heights, the area to frame [x,z,width,depth], and the rooms you can step into (ids from terraces-plan.js)
+ explore:{plan:TERRACES,at:[-74,-6.5],levels:[
+  {id:'all',label:'Whole house',cut:500,frame:[-6,14,150,96],el:.52,spots:[{id:'pool',name:'Pool deck',at:[2,.5,-20],look:[-44,2,-22],note:'Fifty-six feet of still water in front of the living room.',photo:'2'},{id:'gate',name:'Arrival court',at:[60,.4,20],look:[62,4,44],note:'Four covered bays and the front door, straight in from the gate.',photo:'cars'},{id:'nt',name:'North terrace',at:[-26,15.7,1.4],look:[-60,16,-14],note:'A 12 ft deep terrace outside the first-floor rooms, edged with planting.'},{id:'tt',name:'Top terrace',at:[-20,28.3,14.6],look:[-62,28,22],note:'Looks over every garden, for parties and quiet nights.',photo:'8'}]},
+  {id:'second',label:'Top level',cut:35.4,rooms:['gym','sky','bar','cin']},
+  {id:'first',label:'First floor',cut:23.4,rooms:['den','lib','b3','m2','study','hall','b4']},
+  {id:'ground',label:'Ground floor',cut:8.95,rooms:['g','fam','liv','pooja','foyer','gal','m','stair','din','kit']},
+  {id:'club',label:'Play pavilion',cut:8.95,at:[-74,61.5],rooms:['hall','club','game','thr']}],
+  low:{hall:-6},view:{liv:[79.5,14.5,50,12],foyer:[101,28,60,31],gal:[80.5,30,50,33],pooja:[88,11,96,2],fam:[32.5,23.5,41,8],den:[20,19.5,2,18.5],'club-club':[94,23.5,84,7],game:[103,3,121,17],thr:[110.9,30,128,30],study:[36.3,40.3,46,51],bar:[32.4,45.6,26,53],sky:[36.5,52,56,41]}, // where to stand and look, [x,z,x,z] on the plan; other rooms are worked out
+  photos:{liv:'4',din:'dining',m:'suite',den:'den',game:'game',thr:'theatre',stair:'lift','club-hall':'hall'}},
  build(k,M,{rect,rnd,T,rect:RC}){
   k.dull=M.pond;let ox=TERRACES.HX-90,oz=TERRACES.HY-60.5;const P=TERRACES,PI=0,G=['#566f3c','#66803f','#46602f','#728a55','#3f5a30'],hole=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]];
   const court=hole(ox+42,oz+26,ox+62,oz+38);
@@ -74,14 +83,14 @@ VILLAS.push({id:'terraces',seed:41,quiet:true,pit:true,name:'Garden Terraces',fo
    for(let x=a+4;x<b-6;x+=7+rnd()*9)k.puff(x,T+2.2,c+4,1.9+rnd(),190,G[rnd()*5|0],.95,.5);
    for(let z=c+8;z<d;z+=3.2)k.puff(a+.9,T+.1,z,.9,55,G[rnd()*5|0],.6,.4)};
   tray(104,0,14,4.6,4.6);tray(84,12,26.6,4.6,4.6);tray(62,26,38.2,4.2,4.2);
-  for(const [x,z,s,y] of [[12,8,.42,15.6],[95,14,.44,15.6],[70,20,.4,28.2],[8,18,.4,28.2]]){const h=11*s;k.cyl(ox+x,oz+z,.12,.22,y,h,M.trunk,7);for(let i=0;i<5;i++)k.puff(ox+x+Math.cos(i*2.4)*1.6*(i?1:0),y+h+.6+i*.35,oz+z+Math.sin(i*2.4)*1.6*(i?1:0),1.5,110,G[i%5],.75,.42)}
+  for(const [x,z,s,y] of [[12,8,.42,15.6],[95,14,.44,15.6],[70,20,.4,28.2],[8,18,.4,28.2]]){const h=11*s;k.cyl(ox+x,oz+z,.12,.22,y,h,M.stem,7);for(let i=0;i<5;i++)k.puff(ox+x+Math.cos(i*2.4)*1.6*(i?1:0),y+h+.6+i*.35,oz+z+Math.sin(i*2.4)*1.6*(i?1:0),1.5,110,G[i%5],.75,.42)}
   // terrace seats and screens
   for(const [x,z,y] of [[40,5.5,15.6],[92,30,15.6],[34,19.5,28.2]]){k.box(ox+x,oz+z,8,2.8,y,1.3,M.linen);k.box(ox+x,oz+z+2.4,8,.8,y,2.6,M.linen);k.box(ox+x+2,oz+z-3.6,4,2,y+.9,.25,M.lime);k.box(ox+x+2.6,oz+z-3.2,2.8,1.2,y,.9,M.dark)}
   /* plinth, floors, the tree court, and the first-floor walk beside it */
   k.box(ox+42,oz+26,20,4,14.9,1.1,M.wood);k.box(ox+42,oz+26,20,4,16,.04,M.lime);
   k.poly(hole(ox-1,oz-1,ox+105,oz+55),[court],0,2.4,M.lime);k.box(ox+41.5,oz+25.5,21,13,0,1.9,M.pond);rim(0,2.42,M.lime);
   k.box(ox+43.5,oz+28.5,8,7,0,3,M.lime);k.box(ox+44,oz+29,7,6,3,.12,M.soil);
-  {const x=ox+47.5,z=oz+32;k.limb([x,2.6,z],[x+.4,7,z+.1],.62,.5);const J=[x+.4,7,z+.1];for(const [a,l] of [[.2,5],[1.5,6.4],[2.8,5.4],[4,7],[5.2,6]]){const m=[J[0]+Math.cos(a)*1.9,7+l*.5,J[2]+Math.sin(a)*1.6];k.limb(J,m,.42,.3);for(const e of [-.5,.5]){const q=[m[0]+Math.cos(a+e)*2,m[1]+l*.55,m[2]+Math.sin(a+e)*1.6];k.limb(m,q,.28,.14);k.puff(q[0],q[1]+.6,q[2],1.8,170,'#4d6b38',.6,.62);k.puff(q[0],q[1]+1.3,q[2],1.5,44,'#faf6ea',.5,.3)}}}
+  k.free=true;{const x=ox+47.5,z=oz+32;k.limb([x,2.6,z],[x+.4,7,z+.1],.62,.5);const J=[x+.4,7,z+.1];for(const [a,l] of [[.2,5],[1.5,6.4],[2.8,5.4],[4,7],[5.2,6]]){const m=[J[0]+Math.cos(a)*1.9,7+l*.5,J[2]+Math.sin(a)*1.6];k.limb(J,m,.42,.3);for(const e of [-.5,.5]){const q=[m[0]+Math.cos(a+e)*2,m[1]+l*.55,m[2]+Math.sin(a+e)*1.6];k.limb(m,q,.28,.14);k.puff(q[0],q[1]+.6,q[2],1.8,170,'#4d6b38',.6,.62);k.puff(q[0],q[1]+1.3,q[2],1.5,44,'#faf6ea',.5,.3)}}}k.free=false;
   /* stair in two flights round a half landing, and the lift beside it */
   for(const [y,H] of [[2.4,13.6],[16,12.2]]){const r=H/24;for(let i=0;i<11;i++){k.box(ox+34.3-i*.87,oz+29.95,.95,3.45,y+(i+1)*r-.3,.3,M.lime);k.box(ox+25.6+i*.87,oz+26.35,.95,3.45,y+(i+13)*r-.3,.3,M.lime)}
    k.box(ox+22.3,oz+26.35,3.35,7.05,y+12*r-.45,.45,M.lime);

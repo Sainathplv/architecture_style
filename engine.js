@@ -37,7 +37,7 @@ const M={
   travertine:mat('#fff6ea',{map:stone,bumpMap:bump,bumpScale:.04,roughness:.7}), chalk:mat('#f7f5f1',{map:plaster,roughness:.65}), charcoal:mat('#24272a',{roughness:.45}), bronze:mat('#6d4a2c',{metalness:.8,roughness:.35,envMapIntensity:1.2}),
   clay:mat('#c4683f',{map:plaster,bumpMap:bump,bumpScale:.09,roughness:.95}), claylight:mat('#e0a273',{map:plaster,bumpMap:bump,bumpScale:.08,roughness:.95}), indigo:mat('#28407c',{roughness:.5}),
   cloth:mat('#d8356f'), gold:mat('#e0a02c'), cream:mat('#efe2cc'),
-  rammed:mat('#efe6dc',{map:strata,bumpMap:strata,bumpScale:.05,roughness:.95}), lime:mat('#ffffff',{map:ashlar,bumpMap:bump,bumpScale:.03,roughness:.6}), dark:mat('#2b241e',{metalness:.6,roughness:.42}), linen:mat('#d9cfbf',{map:plaster,roughness:.95}), soil:mat('#3a3024',{roughness:1}), deck:mat('#ffffff',{map:ashlar,land:1,roughness:.6}),
+  rammed:mat('#efe6dc',{map:strata,bumpMap:strata,bumpScale:.05,roughness:.95}), lime:mat('#ffffff',{map:ashlar,bumpMap:bump,bumpScale:.03,roughness:.6}), dark:mat('#2b241e',{metalness:.6,roughness:.42}), linen:mat('#d9cfbf',{map:plaster,roughness:.95}), soil:mat('#3a3024',{roughness:1}), deck:mat('#ffffff',{map:ashlar,roughness:.6}), stem:mat('#6d503b'),
   room:mat('#efe4d3',{map:plaster,glow:['#ff9a4a',.2]}), clear:mat('#7d9794',{transparent:true,opacity:.2,roughness:.03,metalness:.3,envMapIntensity:1.5,glow:['#ff9a4a',.12]}),
   glass:mat('#5f8f94',{transparent:true,opacity:.42,roughness:.04,metalness:.4,envMapIntensity:1.6,glow:['#ff8a38',.3]}),
   lamp:mat('#ffe3b0',{glow:['#ff8b34',2.1,.1]}), star:mat('#5a2c18',{glow:['#ff7420',2.3]}),
@@ -112,7 +112,7 @@ function setTime(t){t=clamp(t);const D=cur&&cur.quiet?CALM:DAY;let i=0;while(i<D
 
 /* ---------- building helpers ---------- */
 class Kit{
-  constructor(){this.root=new T.Group();this.live=new T.Group();this.leaves=[];this.g=this.root}
+  constructor(){this.root=new T.Group();this.live=new T.Group();this.leaves=[];this.wild=[];this.free=false;this.g=this.root} // free: leaves that stay when the house is cut open
   group(x=0,z=0){const g=new T.Group();g.position.set(x,0,z);this.root.add(g);return g}
   add(geo,m,x=0,y=0,z=0){const o=new T.Mesh(geo,m);o.position.set(x,y,z);this.g.add(o);return o}
   box(x,z,w,d,y,h,m){return this.add(new T.BoxGeometry(w,h,d),m,x+w/2,y+h/2,z+d/2)}
@@ -122,12 +122,12 @@ class Kit{
   poly(pts,holes,y,h,m){const v=q=>q.map(p=>new T.Vector2(p[0],-p[1])),s=new T.Shape(v(pts));for(const q of holes)s.holes.push(new T.Path(v(q)));const e=new T.ExtrudeGeometry(s,{depth:h,bevelEnabled:false});e.rotateX(-Math.PI/2);return this.add(e,m,0,y,0)}
   lathe(pts,m,x,y,z,n=56){return this.add(new T.LatheGeometry(pts.map(p=>new T.Vector2(...p)),n),m,x,y,z)}
   boulder(x,y,z,sx,sy,sz,rot=rnd()*6){const e=new T.SphereGeometry(1,28,20),p=e.attributes.position,a=rnd()*9,b=rnd()*9;for(let i=0;i<p.count;i++){const X=p.getX(i),Y=p.getY(i),Z=p.getZ(i),k=1+.13*Math.sin(X*2.4+a)*Math.cos(Z*2.1+b)+.07*Math.sin(Y*5+X*3+b)+.03*Math.sin(X*9+Z*8+a);p.setXYZ(i,X*k,Y*k,Z*k)}e.scale(sx,sy,sz);e.computeVertexNormals();const o=this.add(e,M.rock,x,y,z);o.rotation.y=rot;return o}
-  puff(x,y,z,r,n,c,flat=.8,size=1){this.leaves.push([x,y,z,r,n,c,flat,size])}
+  puff(x,y,z,r,n,c,flat=.8,size=1){(this.free?this.wild:this.leaves).push([x,y,z,r,n,c,flat,size])}
   limb(a,b,r0,r1,m=M.trunk){const v=new T.Vector3(...b).sub(new T.Vector3(...a)),o=this.add(new T.CylinderGeometry(r1,r0,v.length()+r1,9),m,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());return o}
-  tree(x,z,s,cs){const h=11*s;this.cyl(x,z,.35*s,.75*s,0,h,M.trunk,9);for(let i=0;i<7;i++){const a=i*2.4,r=i?5.2*s:0,bx=x+Math.cos(a)*r,bz=z+Math.sin(a)*r,by=h+2*s+(i%3)*1.9*s;const b=this.add(new T.CylinderGeometry(.12*s,.3*s,6*s,6),M.trunk,(x+bx)/2,h+.2*s,(z+bz)/2);b.lookAt(bx,by,bz);b.rotateX(Math.PI/2);this.puff(bx,by,bz,4.4*s,small?170:330,cs[i%cs.length],.72,.62+.28*s)}}
+  tree(x,z,s,cs){const h=11*s,was=this.free;this.free=true;this.cyl(x,z,.35*s,.75*s,0,h,M.trunk,9);for(let i=0;i<7;i++){const a=i*2.4,r=i?5.2*s:0,bx=x+Math.cos(a)*r,bz=z+Math.sin(a)*r,by=h+2*s+(i%3)*1.9*s;const b=this.add(new T.CylinderGeometry(.12*s,.3*s,6*s,6),M.trunk,(x+bx)/2,h+.2*s,(z+bz)/2);b.lookAt(bx,by,bz);b.rotateX(Math.PI/2);this.puff(bx,by,bz,4.4*s,small?170:330,cs[i%cs.length],.72,.62+.28*s)}this.free=was}
   cypress(x,z,h){this.puff(x,h/2+.6,z,2.1,small?170:360,'#2f5f31',h/4.6,.75)}
   shrub(x,z,r,c){this.puff(x,r*.7,z,r,small?70:130,c,.8,.55)}
-  palm(x,z,h){for(let i=0;i<7;i++)this.cyl(x+Math.sin(i/6)*h*.09,z,.5-.02*i,.58-.02*i,i*h/7,h/7+.2,M.trunk,8);for(let i=0;i<15;i++)this.leaves.push([x+h*.076,h,z,i*2.4,14,'#4f8a3c','frond',1+(i%3)*.12])}
+  palm(x,z,h){for(let i=0;i<7;i++)this.cyl(x+Math.sin(i/6)*h*.09,z,.5-.02*i,.58-.02*i,i*h/7,h/7+.2,M.trunk,8);for(let i=0;i<15;i++)this.wild.push([x+h*.076,h,z,i*2.4,14,'#4f8a3c','frond',1+(i%3)*.12])}
   lampPost(x,z,h=3){this.box(x-.35,z-.35,.7,.7,0,h,M.brass);this.box(x-.5,z-.5,1,1,h,1.3,M.lamp)}
   mirror(x,z,w,d,y,c='#03343b',shape){
     const g=shape||new T.PlaneGeometry(w,d);if(small){this.box(x-w/2,z-d/2,w,d,y-.1,.1,this.dull||M.still);return}
@@ -138,14 +138,14 @@ class Kit{
     for(const [m,gs] of by){const n=gs.reduce((t,g)=>t+g.attributes.position.count,0),P=new Float32Array(n*3),N=new Float32Array(n*3),W=new Float32Array(n*2);let i=0;for(const g of gs){P.set(g.attributes.position.array,i*3);N.set(g.attributes.normal.array,i*3);i+=g.attributes.position.count;g.dispose()}
       for(let v=0;v<n;v++){const a=Math.abs(N[v*3]),b=Math.abs(N[v*3+1]),c=Math.abs(N[v*3+2]),x=P[v*3],y=P[v*3+1],z=P[v*3+2];if(b>=a&&b>=c){W[v*2]=x;W[v*2+1]=z}else if(a>c){W[v*2]=z;W[v*2+1]=y}else{W[v*2]=x;W[v*2+1]=y}}
       const e=new T.BufferGeometry();e.setAttribute('position',new T.BufferAttribute(P,3));e.setAttribute('normal',new T.BufferAttribute(N,3));e.setAttribute('uv',new T.BufferAttribute(W,2));const o=new T.Mesh(e,m);if(m===M.city)city=o;o.castShadow=m!==M.net&&m!==M.glass&&m!==M.clear&&m!==M.still;o.receiveShadow=true;if(m===M.glass||m===M.clear)o.renderOrder=3;out.add(o)}
-    if(this.leaves.length)out.add(leafMesh(this.leaves));return out}
+    if(this.leaves.length)out.add(leafMesh(this.leaves,leafCut));if(this.wild.length)out.add(leafMesh(this.wild));return out}
 }
 const rect=(p,a,b,s,t)=>{p.moveTo(a,s);p.lineTo(b,s);p.lineTo(b,t);p.lineTo(a,t);p.lineTo(a,s)};
 const arch=(p,a,b,s,sp,ap)=>{const m=(a+b)/2,k=sp+(ap-sp)*.72;p.moveTo(a,s);p.lineTo(b,s);p.lineTo(b,sp);p.quadraticCurveTo(b,k,m,ap);p.quadraticCurveTo(a,k,a,sp);p.lineTo(a,s)};
-const leafMat=new T.MeshStandardMaterial({color:0xffffff,side:T.DoubleSide,roughness:.75,envMapIntensity:.35});
-function leafMesh(list){
+const leafMat=new T.MeshStandardMaterial({color:0xffffff,side:T.DoubleSide,roughness:.75,envMapIntensity:.35}),leafCut=leafMat.clone();leafCut.clippingPlanes=[rise];leafCut.clipShadows=true;
+function leafMesh(list,m=leafMat){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array([0,-1,0,.55,0,.12,0,1,0,0,-1,0,0,1,0,-.55,0,.12]),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array([0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1]),3));
-  const n=list.reduce((t,l)=>t+l[4],0),o=new T.InstancedMesh(g,leafMat,n),d=new T.Object3D(),c=new T.Color(),v=new T.Vector3();let i=0;
+  const n=list.reduce((t,l)=>t+l[4],0),o=new T.InstancedMesh(g,m,n),d=new T.Object3D(),c=new T.Color(),v=new T.Vector3();let i=0;
   for(const [x,y,z,r,k,hex,flat,s] of list){const base=col(hex);for(let j=0;j<k;j++){
     if(flat==='frond'){const q=j/k,L=9*s;d.position.set(x+Math.cos(r)*L*q,y+2.6*q-6.5*q*q,z+Math.sin(r)*L*q);d.rotation.set(-1.2+(j&1?.5:-.5),-r+Math.PI/2,(j&1?.9:-.9));d.scale.setScalar(1.5*(1-q*.5)*s);d.scale.y*=1.5}
     else{const u=rnd()*2-1,a=rnd()*6.283,w=Math.sqrt(1-u*u),rr=r*(.72+.33*rnd());v.set(w*Math.cos(a),u,w*Math.sin(a));d.position.set(x+v.x*rr,y+v.y*rr*flat,z+v.z*rr);d.lookAt(d.position.x+v.x+(rnd()-.5)*.9,d.position.y+v.y+.45+(rnd()-.5)*.6,d.position.z+v.z+(rnd()-.5)*.9);d.rotateZ(rnd()*6);d.scale.setScalar(s*(.7+rnd()*.7))}
@@ -157,7 +157,7 @@ function lawn(test,n=small?9000:34000){ // grass blades wherever test(x,z) is tr
 
 /* ---------- the surrounding land, shared by every model ---------- */
 function world(){
-  const k=new Kit();k.poly([...Array(64)].map((_,i)=>[Math.cos(i/32*Math.PI)*2500,Math.sin(i/32*Math.PI)*2500]),[[[-75,60.6],[11,60.6],[11,102.5],[-75,102.5]]],-1.7,1,M.earth);{const q=new Kit();q.box(-76,60,88,43.5,-1.7,.998,M.earth);lid=q.finish();scene.add(lid)}k.box(-90,-60.5,180,121,-.8,.8,M.turf);k.box(96,-700,30,1400,-.9,.35,M.road);k.box(90,-700,6,1400,-.7,.6,M.slate);
+  const k=new Kit();k.free=true;k.poly([...Array(64)].map((_,i)=>[Math.cos(i/32*Math.PI)*2500,Math.sin(i/32*Math.PI)*2500]),[[[-75,60.6],[11,60.6],[11,102.5],[-75,102.5]]],-1.7,1,M.earth);{const q=new Kit();q.box(-76,60,88,43.5,-1.7,.998,M.earth);lid=q.finish();scene.add(lid)}k.box(-90,-60.5,180,121,-.8,.8,M.turf);k.box(96,-700,30,1400,-.9,.35,M.road);k.box(90,-700,6,1400,-.7,.6,M.slate);
   for(let i=0;i<130;i++){const a=rnd()*6.283,r=560+rnd()*620,h=40+Math.pow(rnd(),2.4)*210,w=26+rnd()*34;k.box(Math.cos(a)*r,Math.sin(a)*r,w,w,-2,h,M.city)}
   for(let i=0;i<20;i++){const a=i*.33+1.6,r=230+rnd()*240,x=Math.cos(a)*r,z=Math.sin(a)*r;if(x>80&&x<140)continue;const s=10+rnd()*20;k.boulder(x,s*.4,z,s*1.4,s,s*1.1);k.boulder(x+s*.6,s*1.35,z+s*.2,s*.7,s*.55,s*.6);k.boulder(x-s*1.2,s*.2,z+s,s*.7,s*.6,s*.7)}
   for(let i=0;i<(small?40:95);i++){const a=rnd()*6.283,r=140+rnd()*330,x=Math.cos(a)*r,z=Math.sin(a)*r;if(x>78&&x<142)continue;const s=5+rnd()*6;k.cyl(x,z,.5,1,-1,s*1.4,M.trunk,6);k.puff(x,s*1.7,z,s,small?90:190,['#4a7a38','#5f8c3f','#3d6b35'][i%3],.72,1.5)}
@@ -180,8 +180,16 @@ function animate(t,flat){U.time.value=t;grade.uniforms.time.value=t%10;if(water)
 const cache={};
 function show(model){if(cur)cur.g.visible=false;let c=cache[model.id];if(!c){seed=model.seed||23;const k=new Kit(),extra=model.build(k,M,{arch,rect,T,rnd,col})||{};const g=k.finish();if(extra.lawn)g.add(lawn(extra.lawn));scene.add(g);c=cache[model.id]={g,water:k.water,lights:extra.lights||[],quiet:model.quiet,pit:model.pit}}
   c.g.visible=true;cur=c;if(city)city.visible=!c.quiet;lid.visible=!c.pit;water=c.water;lights.forEach((l,i)=>{const p=c.lights[i];l.userData.k=p?p[3]||2:0;if(p)l.position.set(p[0],p[1],p[2])});envAt=-9}
+/* ---------- opening the house up: a horizontal cut, solid wall tops, and the lifted part above it ---------- */
+const lo=new T.Plane(new T.Vector3(0,1,0),0),hi=new T.Plane(new T.Vector3(0,-1,0),0),capMat=new T.MeshBasicMaterial({color:col('#4a4438'),side:T.BackSide,fog:false,clippingPlanes:[rise],polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+function dissect(){const c=cur;if(c.caps)return;c.caps=new T.Group();c.top=new T.Group();c.tops=[];const by=new Map(),twin=m=>{if(!by.has(m)){const q=m.clone();q.clippingPlanes=[lo,hi];q.transparent=true;by.set(m,q);c.tops.push([m,q])}return by.get(m)};
+  for(const o of [...c.g.children]){if(!o.isMesh||!(o.material===leafCut||built.includes(o.material)))continue;let t;if(o.isInstancedMesh){t=new T.InstancedMesh(o.geometry,twin(o.material),o.count);t.instanceMatrix=o.instanceMatrix;t.instanceColor=o.instanceColor}else{t=new T.Mesh(o.geometry,twin(o.material));if(!o.material.transparent)c.caps.add(new T.Mesh(o.geometry,capMat))}t.frustumCulled=false;t.renderOrder=o.renderOrder+4;c.top.add(t)}
+  c.caps.visible=c.top.visible=false;c.g.add(c.caps,c.top)}
+// cut(y) hides everything above y. lift(from,to,up,see) draws the slice between two heights raised by `up` feet
+function cut(y){rise.constant=y;if(cur.caps)cur.caps.visible=y<100}
+function lift(from,to,up,see){if(!cur.top)return;cur.top.visible=see>.01;if(!cur.top.visible)return;cur.top.position.y=up;lo.constant=-(from+up);hi.constant=to+up;for(const [m,q] of cur.tops){q.opacity=m.opacity*see;q.emissiveIntensity=m.emissiveIntensity}}
 let slow=0;
 function render(t,dt){animate(t);sky.position.copy(cam.position);comp.render();
   if(dt>.05)slow++;else slow=Math.max(0,slow-1);if(slow>45&&!window.KEEP){slow=-1e9;ratio=.8;sun.shadow.mapSize.setScalar(1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}bloom.enabled=false;size()}}
-return{init,setTime,show,render,size,get cam(){return cam},rise,small,get ready(){return ready}}
+return{init,setTime,show,render,size,dissect,cut,lift,get cam(){return cam},rise,small,get ready(){return ready}}
 })();

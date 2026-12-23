@@ -33,7 +33,7 @@ $('svg').addEventListener('click',pick);$('svg').addEventListener('keydown',pick
 const area=Math.round(['ground','first','second'].reduce((t,f)=>t+P.area(P.FLOORS[f]),0)/100)*100,clubArea=P.area(P.FLOORS.club);$('ba').textContent=nf(area)+' sq ft';
 // rates in rupees per sq ft, lump sums in crore. The same planning rates as the earlier houses.
 const FIN=[['Local stone floors, good fittings, timber used sparingly.',4600,1600],['Honed limestone, walnut joinery, bronze details, limewashed walls.',5800,2200],['Rare stone throughout, imported fittings, custom furniture and art.',7600,3600]];
-const OPT=[['Pool, 56 ft, with plant',.5],['Sliding glass wall to the garden',.35],['Home lift, three stops',.25],['Home theatre equipment and acoustics',.4],['Smart lighting, security, climate',.35],['20 kW rooftop solar',.14]];
+const OPT=[['Pool, 56 ft, with plant',.5],['Sliding glass wall to the garden',.35],['Home lift, three stops',.25],['Home theatre equipment and acoustics',.4],['Powered recliners, convertible games table, PlayStation wall',.15],['Smart lighting, security, climate',.35],['20 kW rooftop solar',.14]];
 // play pavilion: a tall steel-framed hall and a lower wing, each at its own planning rate
 const HALL=[2900,3300,4200],WING=[5200,6600,9000],hallArea=84*40,wingArea=clubArea-hallArea;
 let club=true,fin=0,on=OPT.map(()=>true);$('opts').insertAdjacentHTML('beforeend',OPT.map((o,i)=>`<label><input type="checkbox" data-i="${i}" checked>${o[0]}, ₹${Math.round(o[1]*100)} lakh</label>`).join(''));

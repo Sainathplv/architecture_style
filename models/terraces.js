@@ -1,20 +1,23 @@
 VILLAS.push({id:'terraces',seed:41,quiet:true,pit:true,name:'Garden Terraces',font:"Marcellus,'Iowan Old Style',Georgia,serif",accent:'#d5dcb4',ground:'#2a3122',plan:'plans/terraces/index.html',
  line:'Three long levels of earth and stone, stepping down through gardens to still water.',
- facts:[['₹14.7 cr','estimated in the Elegant finish, land not included'],['10,200 sq ft','built-up on three levels'],['6','suites, each with its own bath'],['5,000 sq ft','of garden terraces'],['5,200 sq ft','play pavilion, included in the estimate']],
- path:[[[64,9,-55],[-20,14,10],.24],[[46,8,-52],[-20,13,6],.26],[[24,5.6,-49],[-26,12,4],.28],[[2,8,-24],[-8,8.5,8],.3],[[5.5,7.7,-2.6],[-26,6.6,13],.33],[[4.5,7.8,26.5],[-30,9.5,25],.36],[[-6,46,-34],[-26,24,12],.44],[[34,58,-44],[-26,16,16],.5],[[6.5,21.6,1],[-44,19.5,-7],.6],[[92,36,20],[0,10,56],.5],[[110,17,73],[0,6,74],.42],[[8.2,8,85.5],[-60,-2.5,82.5],.34,1],[[50.6,7,79],[31,3.4,63.5],.4,1],[[27.6,7.8,94.5],[56,5,90],.4,1],[[70,17,-56],[-18,14,8],.84,1]],
+ facts:[['₹14.9 cr','estimated in the Elegant finish, land not included'],['10,200 sq ft','built-up on three levels'],['5','bedrooms, each with its own bath'],['5,000 sq ft','of garden terraces'],['5,200 sq ft','play pavilion, included in the estimate']],
+ path:[[[64,9,-55],[-20,14,10],.24],[[46,8,-52],[-20,13,6],.26],[[24,5.6,-49],[-26,12,4],.28],[[2,8,-24],[-8,8.5,8],.3],[[5.5,7.7,-2.6],[-26,6.6,13],.33],[[4.5,7.8,26.5],[-30,9.5,25],.36],[[-30.6,8,42.4],[-11,3.6,31.5],.42,1],[[-53.6,7.9,29.2],[-71,4,40.5],.72,1],[[-53.2,22.4,18.4],[-70,18.2,8.6],.7,1],[[34,58,-44],[-26,16,16],.5,1],[[6.5,21.6,1],[-44,19.5,-7],.6],[[92,36,20],[0,10,56],.5],[[110,17,73],[0,6,74],.42],[[8.2,8,85.5],[-60,-2.5,82.5],.34,1],[[20.5,8.9,67.6],[46,2.6,76.6],.4,1],[[27.6,9.6,96],[56,2.4,89.4],.4,1],[[70,17,-56],[-18,14,8],.84,1]],
  chapters:[
   {at:0,photo:'photos/terraces-0.jpg',title:'Garden Terraces',text:'A house you see as a garden first. Each level steps back, and planting softens every edge.'},
   {at:2,photo:'photos/terraces-2.jpg',title:'Down to the water',text:'Broad stone steps run the length of the house and end at a dark, still pool.'},
   {at:4,photo:'photos/terraces-4.jpg',title:'One long, calm room',text:'The living room slides open for 38 feet. Pale stone, warm earth walls and nothing loud.'},
   {at:5,photo:'photos/terraces-5.jpg',title:'The tree court',text:'A frangipani stands in the open centre of the house. Every floor looks down on it.'},
-  {at:7,photo:'photos/terraces-7.jpg',title:'Three gardens in the air',text:'Low and open to the north-east, tall and solid to the south-west, as Vastu asks.'},
-  {at:8,photo:'photos/terraces-8.jpg',title:'A garden outside every bedroom',text:'Deep planters replace railings, so upstairs you look through leaves, not over a wall.'},
-  {at:10,photo:'photos/terraces-club.jpg',title:'The play pavilion',text:'A second building along the south side, for noise, sport and late nights. The house stays quiet.'},
-  {at:11,photo:'photos/terraces-hall.jpg',title:'Badminton and cricket, together',text:'A full doubles court and a full-length net, side by side under one tall roof.'},
-  {at:12,photo:'photos/terraces-game.jpg',title:'The game room',text:'Pool, cards and consoles, with the garden on two sides.'},
-  {at:13,photo:'photos/terraces-theatre.jpg',title:'Eight seats, no neighbours',text:'The theatre has no windows and sits well away from every bedroom.'},
-  {at:14,photo:'photos/terraces-10.jpg',title:'Evening',text:'When the lamps come on, the walls hold the last warmth of the day.'}],
- build(k,M,{rect,rnd,rect:RC}){
+  {at:6,photo:'photos/terraces-dining.jpg',title:'Dinner for twelve',text:'A long timber table under one slim line of light, with the tree court on one side and the garden on the other.'},
+  {at:7,photo:'photos/terraces-suite.jpg',title:'The owners’ suite',text:'One of five bedrooms. Linen, walnut and low lamps, with a recliner for reading.'},
+  {at:8,photo:'photos/terraces-den.jpg',title:'Feet up',text:'An upstairs lounge with three powered recliners, a big screen and the terrace outside.'},
+  {at:9,photo:'photos/terraces-7.jpg',title:'Three gardens in the air',text:'Low and open to the north-east, tall and solid to the south-west, as Vastu asks.'},
+  {at:10,photo:'photos/terraces-8.jpg',title:'A garden outside every bedroom',text:'Deep planters replace railings, so upstairs you look through leaves, not over a wall.'},
+  {at:12,photo:'photos/terraces-club.jpg',title:'The play pavilion',text:'A second building along the south side, for noise, sport and late nights. The house stays quiet.'},
+  {at:13,photo:'photos/terraces-hall.jpg',title:'Badminton and cricket, together',text:'A full doubles court and a full-length net, side by side under one tall roof.'},
+  {at:14,photo:'photos/terraces-game.jpg',title:'One table, two games',text:'The pool table takes a table tennis top. Behind it, two recliners face the PlayStation wall.'},
+  {at:15,photo:'photos/terraces-theatre.jpg',title:'Eight recliners, no neighbours',text:'Four lie fully back in front, and four sit upright on a raised row behind.'},
+  {at:16,photo:'photos/terraces-10.jpg',title:'Evening',text:'When the lamps come on, the walls hold the last warmth of the day.'}],
+ build(k,M,{rect,rnd,T,rect:RC}){
   k.dull=M.pond;let ox=TERRACES.HX-90,oz=TERRACES.HY-60.5;const P=TERRACES,PI=0,G=['#566f3c','#66803f','#46602f','#728a55','#3f5a30'],hole=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]];
   const court=hole(ox+42,oz+26,ox+62,oz+38);
   /* walls, from the plan */
@@ -28,14 +31,34 @@ VILLAS.push({id:'terraces',seed:41,quiet:true,pit:true,name:'Garden Terraces',fo
    else if(W==='slit'){const n=Math.max(1,Math.round(L/6)),hs=[];for(let i=0;i<n;i++){const c=L*(i+.5)/n;hs.push(p=>RC(p,c-.6,c+.6,1.2,h-1.2));bx(A+c-.6,1.2,.8,.1,y+1.2,h-2.4,M.glass)}pan(A,L,hs)}
    else if(W==='door'){pan(A,L,[p=>RC(p,2,L-2,.05,h-.8)]);bx(A+5,6,.9,.35,y,h-.8,M.wood);for(let i=0;i<9;i++)bx(A+5.2+i*.66,.12,.65,.1,y,h-.8,M.dark);bx(A+10.2,.18,.45,.3,y+2.4,4.4,M.brass);gl(A+2,2.8,y,h-.8,9);gl(A+11.2,2.8,y,h-.8,9)}
    else pan(A,L,[])};
+  /* furniture, built facing south and then turned; soft() is a box with rounded edges */
+  const soft=(x,z,w,d,y,h,m,r=.18)=>{r=Math.min(r,w*.45,d*.45,h*.45);const a=x+r,b=z+r,s=new T.Shape([[a,-b],[x+w-r,-b],[x+w-r,-(z+d-r)],[a,-(z+d-r)]].map(q=>new T.Vector2(...q))),e=new T.ExtrudeGeometry(s,{depth:h-2*r,bevelEnabled:true,bevelSize:r,bevelThickness:r,bevelSegments:3});e.rotateX(-Math.PI/2);return k.add(e,m,0,y+r,0)};
+  const tilt=(o,a,y,z)=>{const g=new T.Group();g.position.set(0,y,z);g.rotation.x=a;k.g.add(g);o.position.y-=y;o.position.z-=z;g.add(o)};
+  const piece=(t,x,z,w,d,h,c,y,back='n')=>{
+   const lift=t==='recl1'?1:0,g=k.group(ox+x+w/2,oz+z+d/2),side=back==='e'||back==='w',W=side?d:w,D=side?w:d,m=M[c],L=-W/2,B=-D/2;g.rotation.y={n:0,s:Math.PI,w:Math.PI/2,e:-Math.PI/2}[back];g.position.y=y+lift;k.g=g;
+   if(t==='sofa'){const n=Math.max(1,Math.round((W-1.2)/3)),q=(W-1.4)/n;k.box(L+.3,B+.3,W-.6,D-.6,0,.4,M.dark);soft(L,B,W,D,.35,.75,m);soft(L,B,W,.95,.5,h-.5,m,.28);for(const X of [L,L+W-.7])soft(X,B,.7,D,.4,1.65,m,.22);for(let i=0;i<n;i++){soft(L+.72+i*q,B+.85,q-.05,D-.9,1.05,.62,m,.2);soft(L+.78+i*q,B+.75,q-.16,.62,1.6,1.25,m,.26)}if(n>1)for(const [X,o] of [[L+.95,M.leather],[L+W-2.45,M.sage]])soft(X,B+1.3,1.5,.5,1.7,1.25,o,.22)}
+   else if(t==='recl'||t==='recl1'){const flat=t==='recl';k.box(L+.5,B+1,W-1,D-2.6,0,.4,M.dark);for(const X of [L,L+W-.62]){soft(X,B+.7,.62,D-(flat?1.7:1.1),.3,1.8,m,.2);k.cyl(X+.31,B+D-(flat?1.6:1),.17,.17,2.1,.05,M.dark,14)}soft(L+.6,B+1.2,W-1.2,D-(flat?2.4:1.7),.7,.95,m,.24);
+     tilt(soft(L+.5,B+.7,W-1,.75,1.2,h-.8,m,.3),flat?-.5:-.2,1.2,B+1.2);tilt(soft(L+.75,B+1.15,W-1.5,.5,h-.35,.75,m,.22),flat?-.5:-.2,1.2,B+1.2);if(flat)tilt(soft(L+.7,B+D-1.35,W-1.4,1.7,1,.42,m,.18),.12,1.2,B+D-1.4)}
+   else if(t==='bed'){const mw=Math.min(6.5,W-3),mx=-mw/2;soft(L-.2,B-.1,W+.4,.45,.2,4.1,M.wood,.08);soft(mx-.1,B+.35,mw+.2,.4,.6,3,M.sage,.16);k.box(mx+.2,B+.5,mw-.4,D-.9,0,.6,M.dark);soft(mx-.1,B+.5,mw+.2,D-.5,.45,.6,M.linen,.12);soft(mx,B+.6,mw,D-.7,1,.95,M.white,.25);soft(mx-.12,B+2.6,mw+.24,D-2.6,1.1,1.02,M.cream,.28);soft(mx-.16,B+D-2.2,mw+.32,1.5,1.2,1.02,M.leather,.2);
+     for(const X of [mx+.25,.1]){soft(X,B+.75,mw/2-.35,1.3,1.85,.7,M.white,.28);soft(X+.4,B+1.7,mw/2-1.1,.7,1.9,.95,M.sage,.24)}const s=(W-mw)/2-.25;for(const X of [L+.05,L+W-s-.05]){soft(X,B+.4,s,1.5,.7,.9,M.wood,.08);k.cyl(X+s/2,B+1.1,.1,.22,1.6,.8,M.brass,14);k.cyl(X+s/2,B+1.1,.42,.55,2.35,.85,M.lamp,20)}}
+   else if(t==='chair'){soft(L,B,W,D,1.25,.4,m,.14);soft(L+.05,B,W-.1,.3,1.4,1.55,m,.13);for(const X of [L+.15,L+W-.27])for(const Z of [B+.15,B+D-.27])k.box(X,Z,.12,.12,0,1.3,M.dark)}
+   else if(t==='table'){soft(L,B,W,D,h-.24,.24,M.wood,.08);for(const X of [L+2.2,L+W-3.6])soft(X,B+.9,1.4,D-1.8,0,h-.2,M.lime,.15);k.box(L+1.6,-.12,W-3.2,.24,6.9,.16,M.lamp);k.box(L+1.5,-.16,W-3,.32,7.05,.14,M.brass);for(const X of [L+2.4,L+W-2.5])k.box(X,-.03,.06,.06,7.1,4.4,M.dark);for(const X of [-1.6,-.1,1.3])k.cyl(X,0,.32,.2,h,.55,X>1?M.brass:M.lime,18)}
+   else if(t==='round'){k.cyl(0,0,W/2,W/2,h-.2,.2,m,40);k.cyl(0,0,W*.18,W*.26,0,h-.2,M.dark,24);k.cyl(W*.12,.2,.3,.22,h,.3,M.cream,18)}
+   else if(t==='pool'){soft(L,B,W,D,h-.75,.75,M.wood,.1);k.box(L+.42,B+.42,W-.84,D-.84,h-.02,.05,M.baize);for(const X of [L+.45,0,L+W-.45])for(const Z of [B+.45,B+D-.45])k.cyl(X,Z,.2,.2,h-.01,.05,M.ink,16);for(const X of [L+.7,L+W-1.3])for(const Z of [B+.6,B+D-1.2])k.box(X,Z,.6,.6,0,h-.7,M.dark);
+     for(let i=0;i<5;i++)for(let j=0;j<=i;j++)k.add(new T.SphereGeometry(.1,14,10),[M.gold,M.leather,M.slate2,M.white,M.brass][(i+j*2)%5],1.8+i*.18,h+.12,(j-i/2)*.21);k.add(new T.SphereGeometry(.1,14,10),M.white,-2,h+.12,.3);const cue=k.cyl(-1.2,1,.03,.05,h-2.2,4.7,M.maple,8);cue.rotation.z=1.5;cue.position.y=h+.16;
+     k.box(L+1,-.2,W-2,.4,8,.28,M.brass);k.box(L+1.1,-.16,W-2.2,.32,7.92,.1,M.lamp);for(const X of [L+1.6,L+W-1.7])k.box(X,-.03,.06,.06,8.2,3,M.dark)}
+   else if(t==='tops'){for(const X of [L,.1]){k.box(X,B+.1,W/2-.1,.16,1.2,h,m);for(const [a,b,e,f] of [[0,0,W/2-.1,.08],[0,h-.08,W/2-.1,.08],[0,0,.08,h],[W/2-.18,0,.08,h]])k.box(X+a,B+.25,e,.03,1.2+b,f,M.white);k.box(X+.2,B,W/2-.5,.45,1,.2,M.dark)}}
+   else if(t==='tv'){k.box(L,B,W,.35,0,h+1.6,M.wood);const w2=Math.min(8.2,W-2);k.box(-w2/2,B+.36,w2,.14,3.3,w2*.5625,M.ink);k.box(-w2/2+.1,B+.5,w2-.2,.02,3.4,w2*.5625-.2,M.screen);soft(L+.6,B+.35,W-1.2,1.35,.7,.95,M.lime,.08);k.box(L+.8,B+.4,W-1.6,.1,.62,.08,M.lamp);soft(w2/2-.8,B+.7,.32,.8,1.65,1.25,M.white,.08);k.box(w2/2-.74,B+.68,.2,.84,1.7,1.1,M.ink);for(const X of [-.7,.2])soft(X,B+.9,.55,.35,1.65,.14,M.white,.06)}
+   k.g=k.root};
+  const rug=(x,z,w,d,y,m=M.cream)=>k.box(ox+x,oz+z,w,d,y,.05,m);
   const floor=id=>{const f=P.FLOORS[id],{y,h}=f;
    for(const w of P.walls(f)){if((w.room&&w.room.id==='hall')||(w.pair&&w.pair.some(r=>r.id==='hall')))continue;const L=w.b-w.a,X=w.ax==='x',at=(X?oz:ox)+w.at,A=(X?ox:oz)+w.a;
     if(w.kind==='ext')ext(w,y,h);else if(w.kind==='rail'){X?k.box(A,at-.06,L,.12,y,3.2,M.clear):k.box(at-.06,A,.12,L,y,3.2,M.clear);X?k.box(A,at-.12,L,.24,y+3.2,.14,M.dark):k.box(at-.12,A,.24,L,y+3.2,.14,M.dark)}
     else if(w.kind!=='open'){const m=L/2,d=w.kind==='door'?[p=>rect(p,m-Math.min(1.7,m-.4),m+Math.min(1.7,m-.4),.05,8.4)]:[];k.panel(X?'x':'z',at,A,y,L,h,d,M.room,.6)}}
-   for(const [x,z,w,d,hh,c] of P.FURN[id]){const X=ox+x,Z=oz+z;if(id==='club'&&x===105){k.box(X,Z,w,d,y+1.9,.8,M.wood);for(const i of [.5,w-1.1])for(const j of [.4,d-1])k.box(X+i,Z+j,.6,.6,y,2,M.dark)}else if(c==='linen'){k.box(X,Z,w,d,y+.35,hh*.5,M.linen);if(w>5||d>5){const n=Math.round(Math.max(w,d)/3.4);if(w>=d){k.box(X,Z,w,.9,y+.35,hh,M.linen);for(let i=0;i<n;i++)k.box(X+.25+i*w/n,Z+1,w/n-.4,.6,y+hh*.5+.3,1.2,i%3?M.cream:M.rammed)}else{k.box(X,Z,.9,d,y+.35,hh,M.linen);for(let i=0;i<n;i++)k.box(X+1,Z+.25+i*d/n,.6,d/n-.4,y+hh*.5+.3,1.2,i%3?M.cream:M.rammed)}}}
+   for(const [x,z,w,d,hh,c,t,back] of P.FURN[id]){const X=ox+x,Z=oz+z;if(t)piece(t,x,z,w,d,hh,c,y,back);else if(c==='linen'){k.box(X,Z,w,d,y+.35,hh*.5,M.linen);if(w>5||d>5){const n=Math.round(Math.max(w,d)/3.4);if(w>=d){k.box(X,Z,w,.9,y+.35,hh,M.linen);for(let i=0;i<n;i++)k.box(X+.25+i*w/n,Z+1,w/n-.4,.6,y+hh*.5+.3,1.2,i%3?M.cream:M.rammed)}else{k.box(X,Z,.9,d,y+.35,hh,M.linen);for(let i=0;i<n;i++)k.box(X+1,Z+.25+i*d/n,.6,d/n-.4,y+hh*.5+.3,1.2,i%3?M.cream:M.rammed)}}}
      else if(hh<2){k.box(X,Z,w,d,y+hh-.25,.3,M[c]);k.box(X+w*.2,Z+d*.2,w*.6,d*.6,y,hh-.2,M.dark)}else k.box(X,Z,w,d,y,hh,M[c])}
    for(const r of f.rooms)if(['live','hall','bed'].includes(r.c)&&!r.s){const X=ox+r.x,Z=oz+r.y;k.box(X+2,Z+2,r.w-4,.25,y+h-.32,.12,M.lamp);k.box(X+2,Z+r.h-2.2,r.w-4,.25,y+h-.32,.12,M.lamp)}
-   const lamp=(x,z)=>{k.cyl(ox+x,oz+z,.12,.4,y+.1,3.6,M.dark,10);k.cyl(ox+x,oz+z,.7,1,y+3.7,1.3,M.lamp,18)};if(id==='ground'){lamp(50,7);lamp(68,18);lamp(30,8)}if(id==='first'){lamp(35.5,20);lamp(64,18)}if(id==='second')lamp(44,50);if(id==='club'){lamp(127,18);lamp(88,22)}};
+   const lamp=(x,z)=>{k.cyl(ox+x,oz+z,.12,.4,y+.1,3.6,M.dark,10);k.cyl(ox+x,oz+z,.7,1,y+3.7,1.3,M.lamp,18)};if(id==='ground'){lamp(50,7);lamp(68,18);lamp(34,2);rug(49.5,3,24,18,y);rug(26,4,16,17,y);rug(45.6,41.6,17.8,9.4,y);rug(1.6,38,12,13,y);rug(1.6,2.6,12,12.6,y);for(const [a,b,q] of [[56,9.4,1.5],[60.5,13.6,1.1],[63,8.6,.8]]){k.cyl(ox+a,oz+b,q,q,y+7.6+q*.4,.34,M.lamp,40);k.cyl(ox+a,oz+b,q+.05,q+.05,y+7.92+q*.4,.1,M.brass,40);k.cyl(ox+a,oz+b,.03,.03,y+8+q*.4,3.6-q*.4,M.dark,6)}}if(id==='first'){lamp(35.5,20);lamp(82.4,14);rug(8,13,9,12.6,y);rug(1.6,38,12,13,y);rug(73,16,10.4,9.4,y);rug(71.4,43,12,9.2,y);lamp(20,13.4)}if(id==='second')lamp(44,50);if(id==='club'){rug(115.6,10,12,8,y);k.box(ox+102.4,oz+22,9.4,16,y,1,M.wood);k.box(ox+111.8,oz+22,.12,16,y+.7,.12,M.lamp);k.box(ox+111.8,oz+22,1.2,16,y,.5,M.wood);for(let i=0;i<70;i++)k.box(ox+103+(i*7.13)%24,oz+22+(i*4.37)%16,.07,.07,y+h-.1,.06,M.lamp);lamp(88,22)}};
   floor('ground');floor('first');floor('second');
   const rim=(y,h,m)=>{k.box(ox+41.6,oz+25.6,20.8,.5,y,h,m);k.box(ox+41.6,oz+37.9,20.8,.5,y,h,m);k.box(ox+41.6,oz+25.6,.5,12.8,y,h,m);k.box(ox+61.9,oz+25.6,.5,12.8,y,h,m)};
   /* the three long planted trays */
@@ -49,7 +72,6 @@ VILLAS.push({id:'terraces',seed:41,quiet:true,pit:true,name:'Garden Terraces',fo
    for(let x=a+4;x<b-6;x+=7+rnd()*9)k.puff(x,T+2.2,c+4,1.9+rnd(),190,G[rnd()*5|0],.95,.5);
    for(let z=c+8;z<d;z+=3.2)k.puff(a+.9,T+.1,z,.9,55,G[rnd()*5|0],.6,.4)};
   tray(104,0,14,4.6,4.6);tray(84,12,26.6,4.6,4.6);tray(62,26,38.2,4.2,4.2);
-  k.tree(ox+91,oz+44,.62,['#6d8f45','#7fa052','#587a3a']);
   for(const [x,z,s,y] of [[12,8,.42,15.6],[95,14,.44,15.6],[70,20,.4,28.2],[8,18,.4,28.2]]){const h=11*s;k.cyl(ox+x,oz+z,.12,.22,y,h,M.trunk,7);for(let i=0;i<5;i++)k.puff(ox+x+Math.cos(i*2.4)*1.6*(i?1:0),y+h+.6+i*.35,oz+z+Math.sin(i*2.4)*1.6*(i?1:0),1.5,110,G[i%5],.75,.42)}
   // terrace seats and screens
   for(const [x,z,y] of [[40,5.5,15.6],[92,30,15.6],[34,19.5,28.2]]){k.box(ox+x,oz+z,8,2.8,y,1.3,M.linen);k.box(ox+x,oz+z+2.4,8,.8,y,2.6,M.linen);k.box(ox+x+2,oz+z-3.6,4,2,y+.9,.25,M.lime);k.box(ox+x+2.6,oz+z-3.2,2.8,1.2,y,.9,M.dark)}
@@ -91,7 +113,7 @@ VILLAS.push({id:'terraces',seed:41,quiet:true,pit:true,name:'Garden Terraces',fo
    {const c0=z0+27.6,cz=z0+33.4;k.box(a+3,cz-4.6,78,9.2,F,.05,M.baize);k.box(a+2,c0,80,.06,F,15,M.net);k.box(a+2,c0-.05,80,.16,F+15,.16,M.dark);for(let i=0;i<=8;i++)k.box(a+2+i*10,c0-.03,.1,.1,F,15,M.dark);
     for(const x of [a+9,a+75]){for(const s of [-.36,0,.36])k.cyl(x,cz+s,.06,.06,F,2.35,M.wood,8);const u=x<a+40?4:-4;k.box(x+u,cz-4.3,.16,8.6,F+.05,.02,M.white);k.box(x,cz-4.3,.16,8.6,F+.05,.02,M.white)}}
    for(let i=0;i<9;i++)k.box(a+1.8,z0+27+i*.12,.5,.5,F+.2,14.6,M.linen);
-   floor('club');k.box(ox+105.6,oz+8.1,7.8,3.4,3.72,.06,M.baize);k.box(ox+127.7,oz+23.5,.12,13,3.2,6.8,M.screen);k.box(ox+127.85,oz+22,.1,16.4,1,11,M.dark);k.box(ox+100.4,oz+38,27.5,.3,1,11,M.wood);k.box(ox+103,oz+20.4,25,.3,1,11,M.wood);k.cyl(ox+109.5,oz+9.8,1.9,2.2,8.6,.5,M.lamp,24);
+   floor('club');k.box(ox+127.7,oz+23.5,.12,13,3.2,6.8,M.screen);k.box(ox+127.85,oz+22,.1,16.4,1,11,M.dark);k.box(ox+100.4,oz+38,27.5,.3,1,11,M.wood);k.box(ox+103,oz+20.4,25,.3,1,11,M.wood);
    // planted roofs
    const roof=(x0,x1,y,E)=>{const c=z0-3.4,d=z1+.8,b=x1+E,H=3.4;k.box(x0,c,b-x0,d-c,y,1.4,M.room);k.box(x0+1,c+1,b-x0-2,d-c-2,y+1.4,.1,M.deck);k.box(x0-.3,c-.3,b-x0+.6,1.2,y-.3,H,M.rammed);k.box(x0-.3,d-.9,b-x0+.6,1.2,y-.3,H,M.rammed);k.box(b-.9,c-.3,1.2,d-c+.6,y-.3,H,M.rammed);k.box(x0-.3,c,1.2,d-c,y-.3,H,M.rammed);k.box(x0+.8,c+.8,b-x0-1.6,4.2,y+1.4,1.2,M.soil);k.box(b-5,c+.8,4.2,d-c-1.6,y+1.4,1.2,M.soil);
     const T=y+2.9,put=(x,z,ex,ez)=>{k.puff(x,T+.8,z,1.5+rnd()*1.1,130,G[rnd()*5|0],.75,.5);if(rnd()<.6){const n=1.3+rnd()*2.8;k.puff(x+ex*2.9,T-n*.45,z+ez*2.9,.62,80,G[rnd()*5|0],n*.8+.4,.34)}};for(let x=x0+2;x<b-2;x+=1.9)put(x+rnd(),c+2.6,0,-1);for(let z=c+5;z<d-1;z+=1.9)put(b-2.6,z+rnd(),1,0);

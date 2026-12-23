@@ -43,6 +43,7 @@ const M={
   lamp:mat('#ffe3b0',{glow:['#ff8b34',2.1,.1]}), star:mat('#5a2c18',{glow:['#ff7420',2.3]}),
   jali:mat('#c9933a',{alphaMap:jaliMap,alphaTest:.5,side:T.DoubleSide,metalness:.7,roughness:.35}),
   still:mat('#0c5f6a',{roughness:.03,metalness:.35,envMapIntensity:1.5,normalMap:ripple,normalScale:new T.Vector2(.14,.14),glow:['#0a9fae',.42]}),
+  leather:mat('#8d5f40',{map:plaster,roughness:.5}), sage:mat('#7b8267',{map:plaster,roughness:.95}), ink:mat('#1d211f',{roughness:.35}), slate2:mat('#40575a',{roughness:.5}),
   maple:mat('#d8bd97',{map:plaster,roughness:.42}), net:mat('#20261d',{transparent:true,opacity:.26,roughness:1}), baize:mat('#4d6a4a',{map:plaster,roughness:1}), screen:mat('#8fa0a8',{roughness:.5,glow:['#7f98a8',.8,.8]}),
   pond:mat('#16241f',{roughness:.05,metalness:.2,envMapIntensity:.7,normalMap:ripple,normalScale:new T.Vector2(.05,.05)}),
   pave:mat('#ffffff',{map:pavers,land:1}), slate:mat('#6b6660',{map:plaster,land:1}), turf:mat('#ffffff',{map:turf,land:1,roughness:1}), earth:mat('#ffffff',{map:earth,land:1,roughness:1}), road:mat('#3b3a3f',{land:1}),

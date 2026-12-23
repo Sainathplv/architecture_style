@@ -4,7 +4,7 @@ my way of Architecture
 
 ## Dream villas
 
-The lead house is **Garden Terraces**: three planted levels, six suites, a tree court and a separate play pavilion (badminton, cricket net, game room, theatre). As you scroll, a live 3D model dissolves into photographs made from it. Three earlier ideas (Peacock Courtyard, Moon Gate, Boulder House) are kept below it. Plain HTML, CSS and JavaScript, with no build step.
+The lead house is **Garden Terraces**: three planted levels, five bedrooms, a tree court and a separate play pavilion (badminton, cricket net, game room, theatre). As you scroll, a live 3D model dissolves into photographs made from it. Three earlier ideas (Peacock Courtyard, Moon Gate, Boulder House) are kept below it. Plain HTML, CSS and JavaScript, with no build step.
 
 Run it locally with `python3 -m http.server` in this folder.
 

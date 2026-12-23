@@ -21,13 +21,13 @@ VILLAS.push({id:'terraces',seed:41,quiet:true,pit:true,name:'Garden Terraces',fo
   {at:18,photo:'photos/terraces-10.jpg',title:'Evening',text:'When the lamps come on, the walls hold the last warmth of the day.'}],
  // Explore in 3D: cut heights, the area to frame [x,z,width,depth], and the rooms you can step into (ids from terraces-plan.js)
  explore:{plan:TERRACES,at:[-74,-6.5],levels:[
-  {id:'all',label:'Whole house',cut:500,frame:[-6,14,150,96],el:.52,spots:[{id:'pool',name:'Pool deck',at:[2,.5,-20],look:[-44,2,-22],note:'Fifty-six feet of still water in front of the living room.',photo:'2'},{id:'gate',name:'Arrival court',at:[60,.4,20],look:[62,4,44],note:'Four covered bays and the front door, straight in from the gate.',photo:'cars'},{id:'nt',name:'North terrace',at:[-26,15.7,1.4],look:[-60,16,-14],note:'A 12 ft deep terrace outside the first-floor rooms, edged with planting.'},{id:'tt',name:'Top terrace',at:[-20,28.3,14.6],look:[-62,28,22],note:'Looks over every garden, for parties and quiet nights.',photo:'8'}]},
+  {id:'all',label:'Whole house',cut:500,frame:[-6,14,150,96],el:.52,spots:[{id:'pool',name:'Pool deck',at:[2,.5,-20],look:[-44,2,-22],note:'Fifty-six feet of still water in front of the living room.',photo:'2'},{id:'gate',name:'Arrival court',at:[60,.4,20],look:[62,4,44],note:'Four covered bays and the front door, straight in from the gate.',photo:'cars'},{id:'nt',name:'North terrace',at:[-26,15.7,1.4],look:[-60,16,-14],note:'A 12 ft deep terrace outside the first-floor rooms, edged with planting.',photo:'room-all-nt'},{id:'tt',name:'Top terrace',at:[-20,28.3,14.6],look:[-62,28,22],note:'Looks over every garden, for parties and quiet nights.',photo:'8'}]},
   {id:'second',label:'Top level',cut:35.4,rooms:['gym','sky','bar','cin']},
   {id:'first',label:'First floor',cut:23.4,rooms:['den','lib','b3','m2','study','hall','b4']},
   {id:'ground',label:'Ground floor',cut:8.95,rooms:['g','fam','liv','pooja','foyer','gal','m','stair','din','kit']},
   {id:'club',label:'Play pavilion',cut:8.95,at:[-74,61.5],rooms:['hall','club','game','thr']}],
   low:{hall:-6},view:{liv:[79.5,14.5,50,12],foyer:[101,28,60,31],gal:[80.5,30,50,33],pooja:[88,11,96,2],fam:[32.5,23.5,41,8],den:[20,19.5,2,18.5],'club-club':[94,23.5,84,7],game:[103,3,121,17],thr:[110.9,30,128,30],study:[36.3,40.3,46,51],bar:[32.4,45.6,26,53],sky:[36.5,52,56,41]}, // where to stand and look, [x,z,x,z] on the plan; other rooms are worked out
-  photos:{liv:'4',din:'dining',m:'suite',den:'den',game:'game',thr:'theatre',stair:'lift','club-hall':'hall'}},
+  photos:{'ground-liv':'4','ground-din':'dining','ground-m':'suite','ground-stair':'lift','first-den':'den','club-game':'game','club-thr':'theatre','club-hall':'hall'} /* every other room uses photos/terraces-room-LEVEL-ID.jpg */},
  build(k,M,{rect,rnd,T,rect:RC}){
   k.dull=M.pond;let ox=TERRACES.HX-90,oz=TERRACES.HY-60.5;const P=TERRACES,PI=0,G=['#566f3c','#66803f','#46602f','#728a55','#3f5a30'],hole=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]];
   const court=hole(ox+42,oz+26,ox+62,oz+38);
